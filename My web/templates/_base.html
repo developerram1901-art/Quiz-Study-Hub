@@ -1,0 +1,482 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Quiz & Study Hub{% endblock %}</title>
+
+    <style>
+        :root {
+            --ink: #17233b;
+            --text: #17233b;
+            --muted: #63718a;
+            --bg: #f4f7ff;
+            --card: #ffffff;
+            --blue: #3156d3;
+            --cyan: #15a8b8;
+            --violet: #7754d8;
+            --border: #e3e9f5;
+            --shadow: 0 16px 45px #253b7210;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+                         "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 10% 0, #e3efff 0, transparent 35%),
+                radial-gradient(circle at 100% 20%, #e9e2ff 0, transparent 28%),
+                var(--bg);
+            color: var(--ink);
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: #fffdf9ef;
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px clamp(16px, 4vw, 44px);
+        }
+
+        .header-row {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 900;
+            font-size: 19px;
+            box-shadow: 0 8px 18px #3156d333;
+        }
+
+        .brand-title {
+            font-size: 1.1rem;
+            font-weight: 850;
+            letter-spacing: -.3px;
+        }
+
+        .brand-sub {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #4b5872;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 11px;
+            font-size: .88rem;
+            font-weight: 650;
+            transition: .2s;
+        }
+
+        nav a:hover {
+            background: #edf2ff;
+            color: var(--blue);
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 clamp(15px, 3vw, 32px);
+            min-height: 68vh;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: clamp(22px, 4vw, 46px);
+            border-radius: 26px;
+            background: linear-gradient(
+                120deg,
+                #253fae,
+                #5e56d7 55%,
+                #12a6b4
+            );
+            color: white;
+            box-shadow: 0 20px 50px #394db533;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid #ffffff30;
+            border-radius: 50%;
+            right: -80px;
+            top: -80px;
+            box-shadow:
+                0 0 0 35px #ffffff0b,
+                0 0 0 70px #ffffff0b;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.7rem, 4vw, 2.7rem);
+            line-height: 1.12;
+            margin: 0 0 12px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            max-width: 670px;
+            color: #eef1ff;
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: var(--card);
+            border: 1px solid #e7ecf7;
+            border-radius: 21px;
+            padding: clamp(18px, 3vw, 28px);
+            margin: 18px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2,
+        .card h3 {
+            margin-top: 0;
+            color: #24365d;
+            letter-spacing: -.3px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(240px, 1fr)
+            );
+            gap: 16px;
+        }
+
+        .tool-card,
+        .study-tool-card {
+            display: block;
+            text-decoration: none;
+            color: var(--text, #17233b);
+            background: var(--card, #ffffff);
+            border: 1px solid var(--border, #e3e9f5);
+            border-radius: 20px;
+            padding: 25px 22px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .045);
+            transition: transform .3s, box-shadow .3s, border-color .3s;
+        }
+
+        .tool-card:hover,
+        .study-tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px #243b741a;
+            border-color: #b8c7fa;
+        }
+
+        .tool-icon {
+            height: 48px;
+            width: 48px;
+            border-radius: 15px;
+            background: #edf2ff;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .tool-card h3,
+        .study-tool-card h3 {
+            margin: 5px 0;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .eyebrow {
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #d8e2ff;
+        }
+
+        /* FORMS */
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin: 14px 0 7px;
+            color: #34425e;
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: var(--text, #17233b);
+            padding: 12px 14px;
+            border: 1px solid var(--border, #d7dfed);
+            border-radius: 12px;
+            background: #fff;
+            width: 100%;
+            max-width: 100%;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #7288ec;
+            box-shadow: 0 0 0 3px #647cf022;
+        }
+
+        input[type=file] {
+            background: #f8faff;
+        }
+
+        textarea {
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        /* BUTTONS */
+
+        button,
+        .btn {
+            font: inherit;
+            font-weight: 750;
+            background: linear-gradient(135deg, var(--blue), var(--violet));
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: 0 8px 18px #3156d322;
+            transition: .15s;
+        }
+
+        button:hover,
+        .btn:hover {
+            filter: brightness(1.04);
+            transform: translateY(-1px);
+        }
+
+        .secondary {
+            background: #eaf0fb;
+            color: #314260;
+            box-shadow: none;
+        }
+
+        .danger-btn {
+            background: #fff0f1;
+            color: #a63a46;
+            box-shadow: none;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* QUIZ */
+
+        .question {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin: 15px 0;
+            background: #fbfcff;
+        }
+
+        .question label {
+            font-weight: 500;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 9px 0;
+        }
+
+        .question input[type=radio] {
+            width: auto;
+        }
+
+        /* NOTICES */
+
+        .notice {
+            padding: 13px 16px;
+            border-radius: 13px;
+            background: #fff5d9;
+            border: 1px solid #f2df9e;
+            color: #785d12;
+            margin: 14px 0;
+        }
+
+        .success {
+            color: #16834b;
+        }
+
+        .danger {
+            color: #b13d4b;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-break: break-word;
+            background: #f6f8fd;
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 26px 16px;
+            color: #78839a;
+            font-size: .86rem;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 760px) {
+            .header-row {
+                align-items: flex-start;
+            }
+
+            .brand {
+                flex: 1;
+            }
+
+            nav {
+                width: 100%;
+                gap: 4px;
+            }
+
+            nav a {
+                padding: 8px 9px;
+                font-size: .8rem;
+            }
+
+            main {
+                margin: 18px auto;
+            }
+
+            .hero {
+                border-radius: 20px;
+            }
+
+            .card {
+                border-radius: 17px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-row">
+
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="logo">Q</span>
+
+            <span>
+                <span class="brand-title">Quiz & Study Hub</span>
+                <span class="brand-sub" style="display:block">
+                    Learn • Practice • Explore
+                </span>
+            </span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('index') }}">🏠 Home</a>
+            <a href="{{ url_for('pdf_speech') }}">📄 PDF</a>
+            <a href="{{ url_for('live_translate') }}">🌐 Translate</a>
+            <a href="{{ url_for('live_speech') }}">🔊 Speech</a>
+            <a href="{{ url_for('viewer') }}">📚 Notes</a>
+            <a href="{{ url_for('ppt_reader') }}">📊 PPT</a>
+            <a href="{{ url_for('Ai_tools') }}">🧰 Tools</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    Quiz & Study Hub · Your learning workspace
+</footer>
+
+</body>
+</html>

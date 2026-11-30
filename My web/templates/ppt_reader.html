@@ -1,0 +1,410 @@
+
+{% extends '_base.html' %}
+
+{% block title %}PowerPoint Reader{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="eyebrow">Slide Reader & Translator</div>
+    <h1>📊 PowerPoint Reader</h1>
+    <p>Upload PPT or PPTX, read and translate slide text.</p>
+</section>
+
+<section class="card">
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label for="ppt">Choose PowerPoint File</label>
+
+        <input
+            type="file"
+            id="ppt"
+            name="ppt"
+            accept=".ppt,.pptx"
+            required
+        >
+
+        <div class="form-actions">
+            <button type="submit">📖 Read PowerPoint</button>
+        </div>
+
+    </form>
+
+    {% if error %}
+    <div style="margin-top:20px;padding:15px;background:#ffe5e5;color:#a00000;border-radius:10px;">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if slides %}
+
+    <hr>
+
+    <h2>📚 Presentation</h2>
+
+    <p><strong>File:</strong> {{ filename }}</p>
+    <p><strong>Total Slides:</strong> {{ slides|length }}</p>
+
+    <div
+        id="pptReaderData"
+        data-job-id="{{ job_id }}"
+        data-total-slides="{{ slides|length }}"
+    ></div>
+
+    <div style="margin:20px 0;">
+
+        <label for="targetLang">Translate into:</label>
+
+        <select id="targetLang">
+
+            {% for code, name in languages.items() %}
+            <option value="{{ code }}" {% if code =='hi' %}selected{% endif %}>
+                {{ name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <button
+            type="button"
+            id="translateBtn"
+            onclick="translateCurrentSlide()"
+        >
+            🌐 Translate Current Slide
+        </button>
+
+    </div>
+
+    <div style="background:#f3f5f9;padding:15px;border-radius:12px;margin-bottom:20px;">
+
+        <h3 id="slideCounter">
+            Slide 1 / {{ slides|length }}
+        </h3>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+
+            <button type="button" onclick="previousSlide()">
+                ⬅ Previous
+            </button>
+
+            <button type="button" onclick="nextSlide()">
+                Next ➡
+            </button>
+
+            <button type="button" onclick="translateAndNext()">
+                🌐 Translate & Next
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="status" style="margin:15px 0;font-weight:bold;"></div>
+
+    <div id="slideContainer">
+
+        {% for slide in slides %}
+
+        <div
+            class="question slideBox"
+            id="slide-{{ loop.index0 }}"
+            style="margin-top:20px;padding:20px;display:none;"
+        >
+
+          <h3>📄 स्लाइड {{ loop.index }}</h3>
+
+            <h4>Original Text</h4>
+
+            <pre class="originalText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;line-height:1.7;">{{ slide if slide else 'No text found on this slide.' }}</pre>
+
+            <hr>
+
+            <h4>🌐 Translated Text</h4>
+
+            <pre class="translatedText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;line-height:1.7;">Translation will appear here.</pre>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <hr>
+
+    <button type="button" onclick="downloadTranslation()">
+        📥 Download Original + Translation
+    </button>
+
+    <button type="button" onclick="copyTranslation()">
+        📋 Copy Translation
+    </button>
+
+    {% endif %}
+
+</section>
+
+{% if slides %}
+
+<script>
+
+const readerData = document.getElementById("pptReaderData");
+
+const JOB_ID = readerData.dataset.jobId;
+const TOTAL_SLIDES = Number(readerData.dataset.totalSlides);
+
+let currentSlide = 0;
+let translationBusy = false;
+
+function getSlideBox(index) {
+    return document.getElementById("slide-" + index);
+}
+
+function showSlide(index) {
+
+    if (index < 0 || index >= TOTAL_SLIDES) {
+        return;
+    }
+
+    currentSlide = index;
+
+    document.querySelectorAll(".slideBox").forEach(function(box) {
+        box.style.display = "none";
+    });
+
+    const box = getSlideBox(index);
+
+    if (box) {
+        box.style.display = "block";
+    }
+
+    document.getElementById("slideCounter").textContent =
+        "Slide " + (index + 1) + " / " + TOTAL_SLIDES;
+
+    loadExistingTranslation(index);
+}
+
+async function loadExistingTranslation(index) {
+
+    const box = getSlideBox(index);
+
+    if (!box) {
+        return;
+    }
+
+    const translatedElement = box.querySelector(".translatedText");
+
+    try {
+
+        const response = await fetch("/ppt_get_translation", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                job_id: JOB_ID,
+                slide_index: index
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.translated) {
+            translatedElement.textContent = data.translation;
+        }
+
+    } catch (error) {
+
+        console.log("Translation loading error:", error);
+
+    }
+}
+
+async function translateCurrentSlide() {
+
+    if (translationBusy) {
+        return false;
+    }
+
+    translationBusy = true;
+
+    const button = document.getElementById("translateBtn");
+    const status = document.getElementById("status");
+
+    button.disabled = true;
+
+    status.textContent = "⏳ Translating slide...";
+
+    const box = getSlideBox(currentSlide);
+
+    const originalElement = box.querySelector(".originalText");
+    const translatedElement = box.querySelector(".translatedText");
+
+    const originalText = originalElement.textContent.trim();
+
+    if (!originalText || originalText === "No text found on this slide.") {
+
+        translatedElement.textContent = "No text available to translate.";
+
+        status.textContent = "No text found.";
+
+        button.disabled = false;
+        translationBusy = false;
+
+        return true;
+    }
+
+    try {
+
+        const response = await fetch("/ppt_translate_next", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                job_id: JOB_ID,
+                slide_index: currentSlide,
+                target_lang: document.getElementById("targetLang").value
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            status.textContent = "❌ " + (data.error || "Translation failed.");
+
+            button.disabled = false;
+            translationBusy = false;
+
+            return false;
+        }
+
+        translatedElement.textContent = data.translation || "(Empty translation)";
+
+        status.textContent =
+            "✅ Slide " + (currentSlide + 1) +
+            " translated. " +
+            data.completed + "/" + data.total + " completed.";
+
+    } catch (error) {
+
+        status.textContent = "❌ Translation request failed.";
+
+    }
+
+    button.disabled = false;
+    translationBusy = false;
+
+    return true;
+}
+
+function nextSlide() {
+
+    if (currentSlide < TOTAL_SLIDES - 1) {
+        showSlide(currentSlide + 1);
+    } else {
+        document.getElementById("status").textContent =
+            "You are on the last slide.";
+    }
+}
+
+function previousSlide() {
+
+    if (currentSlide > 0) {
+        showSlide(currentSlide - 1);
+    }
+
+}
+
+async function translateAndNext() {
+
+    const success = await translateCurrentSlide();
+
+    if (success && currentSlide < TOTAL_SLIDES - 1) {
+        nextSlide();
+    }
+
+}
+
+async function copyTranslation() {
+
+    const box = getSlideBox(currentSlide);
+
+    const text = box.querySelector(".translatedText").textContent;
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        document.getElementById("status").textContent =
+            "📋 Translation copied.";
+
+    } catch (error) {
+
+        document.getElementById("status").textContent =
+            "Copy failed. Select text and copy manually.";
+
+    }
+
+}
+
+async function downloadTranslation() {
+
+    const status = document.getElementById("status");
+
+    status.textContent = "Preparing download...";
+
+    try {
+
+        const response = await fetch("/ppt_download_translation", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                job_id: JOB_ID
+            })
+        });
+
+        if (!response.ok) {
+
+            const data = await response.json();
+
+            status.textContent = "❌ " + (data.error || "Download failed.");
+
+            return;
+        }
+
+        const blob = await response.blob();
+
+        const link = document.createElement("a");
+
+        const objectURL = URL.createObjectURL(blob);
+
+        link.href = objectURL;
+        link.download = "translated_presentation.txt";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(objectURL);
+
+        status.textContent = "✅ Download started.";
+
+    } catch (error) {
+
+        status.textContent = "❌ Download failed.";
+
+    }
+
+}
+
+showSlide(0);
+
+</script>
+
+{% endif %}
+
+{% endblock %}
