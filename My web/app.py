@@ -507,15 +507,20 @@ def create_certificate(name, score, total):
     c.drawCentredString(seal_x, seal_y+4, "ACHIEVED")
     c.drawCentredString(seal_x, seal_y-7, "★  ★  ★")
 
-    # Signature and issue details.
+    # Creator signature and issue date.
+    # A styled text signature is used so no separate signature image is required.
+    c.setFillColor(navy)
+    c.setFont("Times-Italic", 19)
+    c.drawCentredString(149, 98, "RR Sakore")
     c.setStrokeColor(muted)
     c.setLineWidth(0.8)
     c.line(78, 91, 220, 91)
     c.setFillColor(ink)
-    c.setFont("Helvetica", 9)
-    c.drawCentredString(149, 76, "Authorized Signature")
+    c.setFont("Helvetica", 8.5)
+    c.drawCentredString(149, 77, "Authorized Signature")
     c.setFillColor(muted)
-    c.drawString(78, 58, f"Issued: {issued_at}")
+    c.setFont("Helvetica", 8)
+    c.drawCentredString(149, 62, f"Date: {issued_at}")
 
     # QR code stays linked to the public certificate verification route.
     c.drawImage(qr_path, w-132, 55, width=70, height=70, preserveAspectRatio=True, mask="auto")
