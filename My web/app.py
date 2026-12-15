@@ -724,7 +724,9 @@ def live_translate():
 @app.route("/Ai_tools")
 def Ai_tools():
     return render_template("Ai_tools.html")
-
+@app.route("/games")
+def games():
+    return render_template("games.html")
 @app.route("/helpuseAi")
 def helpuseAi():
     return render_template("helpuseAi.html")
