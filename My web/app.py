@@ -731,6 +731,11 @@ def games():
 def helpuseAi():
     return render_template("helpuseAi.html")
 
+
+@app.route("/all")
+def all():
+    return render_template("all.html")
+
 # --------------------------------------------------
 # --------------------------------------------------
 
