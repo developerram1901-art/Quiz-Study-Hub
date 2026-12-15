@@ -1,0 +1,933 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Career Compass - Explore career pathways after Class 10, 12, Graduation and Post Graduation.">
+<title>Career Compass | All Career Flowcharts</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fc;
+  color: #172033;
+}
+
+.flow-header {
+  background: #172554;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.flow-header a {
+  color: white;
+  text-decoration: none;
+}
+
+.flow-header .back {
+  padding: 10px 17px;
+  border: 1px solid white;
+  border-radius: 9px;
+}
+
+.page {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 18px;
+}
+
+.hero-box {
+  background: linear-gradient(135deg,#1e3a8a,#4776e6);
+  color: white;
+  padding: 35px 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.hero-box h1 { margin-top: 0; }
+
+.hero-box p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.section-title {
+  margin: 35px 0 15px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 14px;
+}
+
+.category-card {
+  background: white;
+  border: 2px solid #e5eaf5;
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  text-align: left;
+  transition: .2s;
+  color: #172033;
+}
+
+.category-card:hover,
+.category-card.active {
+  border-color: #4776e6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(40,70,150,.12);
+}
+
+.category-card .emoji {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.category-card strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+
+.category-card small {
+  color: #667085;
+  line-height: 1.5;
+}
+
+.stage-panel {
+  margin-top: 30px;
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.stage-buttons {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.stage-btn {
+  padding: 13px 8px;
+  border: 1px solid #d6deed;
+  background: white;
+  color: #172033;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.stage-btn.active {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: white;
+}
+
+.flow-title {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.flow-node {
+  max-width: 680px;
+  margin: auto;
+  padding: 19px;
+  background: #eef3ff;
+  border: 2px solid #4776e6;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.flow-node h3 {
+  margin: 0 0 9px;
+  color: #1e3a8a;
+}
+
+.flow-node p {
+  margin: 5px 0;
+  line-height: 1.65;
+}
+
+.flow-node small {
+  display: block;
+  margin-top: 9px;
+  color: #475569;
+}
+
+.flow-node.success {
+  background: #ecfdf5;
+  border-color: #16a34a;
+}
+
+.flow-node.success h3 { color: #166534; }
+
+.flow-arrow {
+  text-align: center;
+  font-size: 27px;
+  color: #4776e6;
+  padding: 8px;
+}
+
+.flow-branch {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.flow-branch .flow-node {
+  width: 100%;
+  height: 100%;
+}
+
+.info-box {
+  margin-top: 22px;
+  padding: 17px;
+  border-radius: 12px;
+  background: #fff7e6;
+  border: 1px solid #f5d28a;
+  line-height: 1.7;
+}
+
+.official-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.official-links a {
+  display: inline-block;
+  background: #eaf0ff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #1e40af;
+}
+
+.search-box {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.footer-note {
+  text-align: center;
+  margin: 30px 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media(max-width:650px) {
+  .stage-buttons { grid-template-columns: repeat(2,1fr); }
+  .page { padding: 12px; }
+  .stage-panel { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="flow-header">
+  <a href="index.html"><strong>✦ Career Compass</strong></a>
+  <a href="index.html" class="back">← Back to Home</a>
+</header>
+
+<main class="page">
+
+<section class="hero-box">
+  <h1>🎯 Explore Your Career Path</h1>
+  <p>
+    Discover how to build your career after Class 10, Class 12,
+    Graduation and Post Graduation. Explore courses, entrance exams,
+    qualifications and job opportunities.
+  </p>
+</section>
+
+<h2 class="section-title">📚 Select Your Career Field</h2>
+
+<input
+  type="search"
+  id="careerSearch"
+  class="search-box"
+  placeholder="Search career... Government, Doctor, Engineer, Banking..."
+  aria-label="Search career fields"
+>
+
+<div class="category-grid" id="categoryGrid"></div>
+
+<section class="stage-panel" id="roadmapPanel">
+
+  <h2 id="selectedCareerTitle">Government Jobs</h2>
+  <p id="selectedCareerDescription">
+    Explore government job opportunities and their preparation routes.
+  </p>
+
+  <h3 class="section-title">Select Your Education Level</h3>
+
+  <div class="stage-buttons">
+    <button class="stage-btn active" data-stage="after10">
+      After Class 10
+    </button>
+    <button class="stage-btn" data-stage="after12">
+      After Class 12
+    </button>
+    <button class="stage-btn" data-stage="graduation">
+      After Graduation
+    </button>
+    <button class="stage-btn" data-stage="postgraduation">
+      After Post Graduation
+    </button>
+  </div>
+
+  <h2 class="flow-title" id="flowTitle">
+    Government Jobs After Class 10
+  </h2>
+
+  <div id="flowContent"></div>
+
+  <div class="info-box" id="careerNote"></div>
+
+  <h3>Official Information & Application Websites</h3>
+  <div class="official-links" id="officialLinks"></div>
+
+</section>
+
+<p class="footer-note">
+  Career Compass provides educational guidance only.
+  Always read the latest official recruitment notification,
+  course eligibility and admission rules before applying.
+  Job selection and career success are not guaranteed.
+</p>
+
+</main>
+
+<script>
+const careers = {
+
+government: {
+  name: "Government Jobs",
+  emoji: "🏛️",
+  short: "UPSC, SSC, State PSC and other government jobs",
+  description: "Explore central and state government job opportunities.",
+  note: "UPSC Civil Services generally requires a recognised graduation degree. SSC has different examinations: some posts require Class 12 and others require graduation. Age, subjects and eligibility depend on the official notification.",
+  links: [
+    ["UPSC","https://upsc.gov.in/"],
+    ["SSC","https://ssc.gov.in/"],
+    ["National Career Service","https://www.ncs.gov.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass your Class 10 examination."],
+        ["Choose Class 11–12","Choose a suitable stream according to your interests. Arts, Commerce and Science can all lead to many government careers."],
+        ["Build Foundation","Improve general knowledge, mathematics, reasoning, language and reading habits."],
+        ["Complete Graduation","Many major government examinations require a graduation degree."],
+        ["Explore Government Exams","Check eligibility for UPSC, SSC, State PSC, Banking and other recruitment examinations."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Pass Class 12 from a recognised board."],
+        ["Explore 12th-Level Exams","SSC CHSL and other notified 12th-level recruitment examinations may be available."],
+        ["Choose Graduation","Select BA, B.Com, B.Sc or another recognised degree."],
+        ["Prepare for Competitive Exams","Study reasoning, general awareness, mathematics and language according to the exam syllabus."],
+        ["Apply for Eligible Posts","Read the official notification and apply when eligible."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Graduation","Obtain a recognised bachelor's degree."],
+        ["Choose an Examination","Explore UPSC Civil Services, SSC CGL, State PSC and other graduate-level exams."],
+        ["Check Eligibility","Check age, degree, category rules and other requirements in the current notification."],
+        ["Prepare for Examination","Follow the official syllabus and practise mock tests."],
+        ["Selection Process","Complete the applicable written examination, interview, document verification or other stages."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Master's Degree","Complete MA, M.Com, M.Sc, MBA or another relevant postgraduate course."],
+        ["Choose Specialist Opportunities","Explore subject-specific, research, teaching and specialist government posts."],
+        ["Check Recruitment Rules","Some posts require a master's degree or a particular subject qualification."],
+        ["Apply and Prepare","Follow the official notification and examination process."]
+      ]
+    }
+  }
+},
+
+defence: {
+  name: "Defence Jobs",
+  emoji: "🪖",
+  short: "Army, Navy and Air Force",
+  description: "Explore careers in India's Army, Navy and Air Force.",
+  note: "Defence entry routes have strict age, education, medical and physical standards. Requirements differ by service and entry. Check official recruitment notices. Do not assume every stream is eligible for every role.",
+  links: [
+    ["Indian Army","https://joinindianarmy.nic.in/"],
+    ["Indian Navy","https://joinindiannavy.gov.in/"],
+    ["Indian Air Force","https://indianairforce.nic.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Continue Education","Complete Class 11 and 12, or explore notified eligible entry routes."],
+        ["Build Fitness Safely","Maintain general fitness and healthy habits."],
+        ["Understand Entry Options","Some notified Agniveer categories may accept Class 10; eligibility varies by role."],
+        ["Check Official Recruitment","Review age, education, medical and selection requirements."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Choose subjects according to the entry you want."],
+        ["NDA Entry","Explore UPSC NDA. Army Wing and Air Force/Naval Wings have different subject requirements."],
+        ["Other Service Entries","Check current Army, Navy and Air Force recruitment notifications."],
+        ["Selection Process","Complete written tests where applicable, SSB or other selection stages, medical examination and merit requirements."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Graduation","Obtain a recognised degree."],
+        ["Explore Officer Entries","Check CDS through UPSC and other notified graduate-level entries."],
+        ["Check Subject Requirements","Some technical and specialist entries require specific degrees."],
+        ["Selection","Complete written examination where applicable, SSB, medical examination and merit process."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Post Graduation","Obtain a relevant master's or professional qualification."],
+        ["Explore Specialist Roles","Check notified education, medical, legal, technical and other specialist entries."],
+        ["Check Professional Eligibility","Some roles require specific recognised qualifications and registration."],
+        ["Apply","Follow the relevant service's current recruitment notification."]
+      ]
+    }
+  }
+},
+
+banking: {
+  name: "Banking Jobs",
+  emoji: "🏦",
+  short: "SBI, RBI, IBPS and financial services",
+  description: "Explore bank clerk, officer and specialist career routes.",
+  note: "Many major bank clerk and officer recruitments require graduation. Specialist posts may require specific degrees or professional qualifications. RBI recruitment has separate eligibility rules.",
+  links: [
+    ["SBI Careers","https://sbi.co.in/web/careers"],
+    ["IBPS","https://www.ibps.in/"],
+    ["RBI Opportunities","https://opportunities.rbi.org.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Choose Class 11–12","Commerce with Mathematics can be useful, but other streams can also lead to banking careers."],
+        ["Learn Basic Skills","Improve arithmetic, reasoning, English and computer knowledge."],
+        ["Complete Graduation","Many bank clerk and officer examinations require a degree."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Pass Class 12."],
+        ["Choose a Degree","B.Com, BBA, BA, B.Sc or another eligible recognised degree."],
+        ["Build Banking Skills","Practise reasoning, numerical ability, language and computer skills."],
+        ["Prepare for Bank Exams","Explore future SBI, IBPS and RBI opportunities after checking eligibility."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Graduation","Obtain a recognised bachelor's degree."],
+        ["Choose Bank Exams","Explore SBI PO, SBI Clerk, IBPS PO, IBPS Clerk and notified RBI examinations."],
+        ["Check Eligibility","Review age, degree, nationality and other recruitment conditions."],
+        ["Prepare for Exams","Study reasoning, quantitative aptitude, English and general/banking awareness."],
+        ["Selection","Complete applicable prelims, mains, interview or other selection stages."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Master's Degree","MBA, M.Com, Economics, Statistics or another relevant qualification."],
+        ["Explore Specialist Posts","Look for specialist officer, research, risk, finance and analytical roles."],
+        ["Check Experience Rules","Some specialist roles require work experience or professional qualifications."],
+        ["Apply","Follow the official bank recruitment notice."]
+      ]
+    }
+  }
+},
+
+railway: {
+  name: "Railway Jobs",
+  emoji: "🚆",
+  short: "NTPC, Group D, Technician and other posts",
+  description: "Explore technical and non-technical railway jobs.",
+  note: "Railway posts have different education, age, medical and technical requirements. Group D, NTPC and Technician eligibility must be checked separately in each RRB notification.",
+  links: [
+    ["Indian Railways","https://indianrailways.gov.in/"],
+    ["Railway Recruitment Boards","https://www.rrbcdg.gov.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Choose Further Study","Continue Class 11–12 or consider a relevant recognised ITI course."],
+        ["Technical Preparation","For technical roles, explore relevant trade training and practical skills."],
+        ["Check Railway Notifications","Some notified Level-1 posts may accept Class 10 or specified ITI qualifications."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Pass Class 12."],
+        ["Explore NTPC Undergraduate Posts","Check current eligibility for notified undergraduate-level NTPC posts."],
+        ["Choose Graduation","A degree can open access to graduate-level railway posts."],
+        ["Prepare","Study general awareness, reasoning and mathematics according to the notified syllabus."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Graduation","Obtain a recognised degree."],
+        ["Explore NTPC Graduate Posts","Check posts such as Station Master and other notified graduate-level roles."],
+        ["Check Technical Posts","Some technical roles require an engineering or other specific qualification."],
+        ["Selection","Complete CBT, aptitude/skill tests where applicable, document verification and medical standards."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Post Graduation","Complete a relevant master's degree."],
+        ["Explore Specialist Opportunities","Look for research, technical, management and specialist vacancies."],
+        ["Check Exact Qualification","A postgraduate degree does not automatically qualify a candidate for every railway post."],
+        ["Apply","Follow official RRB or railway recruitment notifications."]
+      ]
+    }
+  }
+},
+
+teaching: {
+  name: "Teaching Jobs",
+  emoji: "👩‍🏫",
+  short: "School Teacher, Lecturer and Professor",
+  description: "Explore school teaching, college teaching and academic careers.",
+  note: "Teacher eligibility depends on school level, subject, state rules and recruitment notification. CTET/TET, teacher education qualifications, NET/SET and PhD requirements vary by role.",
+  links: [
+    ["CTET","https://ctet.nic.in/"],
+    ["NCTE","https://ncte.gov.in/"],
+    ["UGC","https://www.ugc.gov.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Choose Class 11–12","Choose a stream based on the subject you may want to teach."],
+        ["Build Subject Knowledge","Develop strong communication and subject understanding."],
+        ["Choose Teacher Education Later","Plan an eligible teacher education course after school or graduation."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Pass Class 12."],
+        ["Explore Integrated Teacher Education","A recognised 4-year ITEP programme may be an option where offered and eligible."],
+        ["Or Choose Graduation","Complete a subject-related bachelor's degree and then an eligible B.Ed route."],
+        ["Check Teacher Eligibility","Review applicable TET/CTET and recruitment rules."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Graduation","Complete a degree in the subject you want to teach."],
+        ["Teacher Training","Complete a recognised B.Ed or other required teacher qualification, as applicable."],
+        ["Eligibility Test","Check CTET, State TET or the relevant recruitment examination."],
+        ["Apply for School Jobs","Apply for eligible school teacher vacancies."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Master's Degree","Complete MA, M.Sc, M.Com or a relevant master's degree."],
+        ["Explore College Teaching","Check UGC NET/SET requirements for eligible Assistant Professor roles."],
+        ["Research Route","Explore PhD programmes and academic research."],
+        ["Apply","Follow UGC, university and institution recruitment requirements."]
+      ]
+    }
+  }
+},
+
+computer: {
+  name: "Computer & IT Jobs",
+  emoji: "💻",
+  short: "Software Developer, AI Engineer, Cybersecurity",
+  description: "Explore software, web, data, AI and technology careers.",
+  note: "There are several routes into IT. A degree can be useful, but practical skills, projects and eligibility requirements also matter. AI and cybersecurity roles require strong foundations and responsible practice.",
+  links: [
+    ["AICTE","https://www.aicte-india.org/"],
+    ["NIELIT","https://www.nielit.gov.in/"],
+    ["National Career Service","https://www.ncs.gov.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Path A: Class 11–12","Choose a suitable stream. Mathematics is useful for many computing and engineering courses."],
+        ["Path B: Polytechnic","Explore a recognised Computer Engineering or IT diploma, usually around 3 years."],
+        ["Learn Computer Basics","Start with typing, computer fundamentals and beginner programming."],
+        ["Choose Higher Study","Plan B.Tech, BCA, B.Sc Computer Science or an eligible diploma-to-degree route."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Check subject and marks requirements for your chosen course."],
+        ["Choose a Course","B.Tech CSE/IT, BCA or B.Sc Computer Science are common options."],
+        ["Course Duration","B.Tech is usually 4 years; BCA and B.Sc programmes are commonly 3–4 years."],
+        ["Learn Programming","Python, Java, C++, HTML, CSS, JavaScript and SQL."],
+        ["Build Projects","Create websites, apps, databases and practical projects."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete a Bachelor's Degree","Complete B.Tech, BCA, B.Sc or another relevant degree."],
+        ["Choose a Specialisation","Software Development, Web Development, AI, Data Science, Cloud or Cybersecurity."],
+        ["Learn Required Skills","Practise coding, algorithms, databases, software tools and problem-solving."],
+        ["Build Portfolio","Create projects and document your work."],
+        ["Internship and Jobs","Apply for internships and suitable entry-level IT positions."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Master's Degree","Explore MCA, M.Tech, M.Sc Computer Science, AI or Data Science."],
+        ["Choose Advanced Specialisation","AI/ML, advanced software engineering, data science or cybersecurity."],
+        ["Research and Projects","Complete advanced projects, research or internships."],
+        ["Apply for Roles","Explore Software Engineer, AI Engineer, Data Scientist and specialist positions."]
+      ]
+    }
+  }
+},
+
+medical: {
+  name: "Medical & Healthcare",
+  emoji: "🩺",
+  short: "Doctor, Nurse, Pharmacist and Healthcare",
+  description: "Explore medical, nursing, pharmacy and allied health careers.",
+  note: "MBBS admission in India generally requires NEET-UG and has a course duration of 5.5 years including internship. Nursing, pharmacy and allied health programmes have separate admission and registration rules.",
+  links: [
+    ["NTA NEET","https://exams.nta.ac.in/NEET/"],
+    ["National Medical Commission","https://www.nmc.org.in/"],
+    ["PCI","https://www.pci.nic.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Choose Science in Class 11–12","For MBBS, study Physics, Chemistry and Biology/Biotechnology with required English eligibility."],
+        ["Study Biology","Build foundations in biology, chemistry and physics."],
+        ["Explore Healthcare Careers","Doctor, nurse, pharmacist and allied health roles have different pathways."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Check PCB and other eligibility requirements for the selected programme."],
+        ["Doctor Route","Qualify NEET-UG and obtain MBBS admission through the applicable counselling process."],
+        ["Nursing Route","Explore B.Sc Nursing, generally 4 years, subject to admission rules."],
+        ["Pharmacy Route","D.Pharm is generally 2 years; B.Pharm is generally 4 years."],
+        ["Other Healthcare Courses","Explore physiotherapy, medical laboratory technology and other recognised allied health programmes."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Relevant Degree","Examples include B.Sc, B.Pharm, B.Sc Nursing or another healthcare degree."],
+        ["Choose Advanced Study","Explore M.Sc, M.Pharm, specialised nursing and other relevant postgraduate courses."],
+        ["Professional Registration","Complete applicable registration or licensing requirements."],
+        ["Explore Employment","Apply to eligible hospitals, clinics, laboratories, pharmacies or healthcare organisations."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Master's Degree","Complete a relevant medical, nursing, pharmacy or allied health postgraduate programme."],
+        ["Specialise","Choose a recognised area of specialisation or research."],
+        ["Professional Requirements","Meet applicable council registration and practice requirements."],
+        ["Career Options","Explore specialist, teaching, research, hospital and healthcare management roles."]
+      ]
+    }
+  }
+},
+
+engineering: {
+  name: "Engineering Jobs",
+  emoji: "⚙️",
+  short: "Civil, Mechanical, Electrical and Electronics",
+  description: "Explore engineering education and technical career routes.",
+  note: "Engineering admissions and subject requirements vary. B.Tech is commonly 4 years; diploma programmes after Class 10 are commonly 3 years. Check AICTE and the relevant state counselling authority.",
+  links: [
+    ["JEE Main","https://jeemain.nta.nic.in/"],
+    ["JoSAA","https://josaa.nic.in/"],
+    ["AICTE","https://www.aicte-india.org/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Path A: Class 11–12","Choose Science with Physics, Chemistry and Mathematics for many engineering admission routes."],
+        ["Path B: Polytechnic Diploma","Choose Civil, Mechanical, Electrical, Computer or another engineering diploma, commonly 3 years."],
+        ["Build Technical Foundation","Study mathematics, science, drawing and practical concepts."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Check PCM and other eligibility requirements."],
+        ["Entrance Examinations","Explore JEE Main, state engineering entrance exams and institute-specific admissions."],
+        ["Choose B.Tech / B.E.","Select Civil, Mechanical, Electrical, Electronics, Computer or another branch."],
+        ["Complete Degree","B.Tech/B.E. is commonly 4 years."],
+        ["Projects and Internship","Develop practical skills and complete technical projects."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete B.E. / B.Tech","Obtain a recognised engineering degree."],
+        ["Choose Career Area","Design, construction, manufacturing, software, power, electronics or research."],
+        ["Prepare for Recruitment","Explore private sector jobs, public sector recruitment and GATE where relevant."],
+        ["Apply","Check the exact branch and eligibility required by each employer."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete M.Tech / M.E. or Relevant Master's","Choose a specialisation in your engineering field."],
+        ["Advanced Technical Skills","Build research, design, project and specialist skills."],
+        ["Explore Research and Teaching","Check university and research organisation eligibility."],
+        ["Explore Specialist Jobs","Apply for advanced engineering, R&D and technical roles."]
+      ]
+    }
+  }
+},
+
+business: {
+  name: "Business & Finance",
+  emoji: "📊",
+  short: "CA, Accountant, MBA and Manager",
+  description: "Explore accounting, commerce, finance and management careers.",
+  note: "CA is a professional qualification with multiple examination and practical training stages governed by ICAI. MBA admission and duration depend on the institution and programme.",
+  links: [
+    ["ICAI","https://www.icai.org/"],
+    ["NTA","https://nta.ac.in/"],
+    ["National Career Service","https://www.ncs.gov.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Choose Class 11–12","Commerce can be useful for accounting and finance, but other streams can also lead to several business careers."],
+        ["Learn Basics","Understand mathematics, economics, business and communication."],
+        ["Explore CA","Learn about the ICAI Foundation route after Class 12."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Pass Class 12 and check professional course eligibility."],
+        ["CA Route","Register for the applicable ICAI CA Foundation route, then complete subsequent levels and practical training as prescribed."],
+        ["Degree Route","Explore B.Com, BBA, Economics or Finance."],
+        ["Build Skills","Learn accounting, Excel, communication and financial basics."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Graduation","Complete B.Com, BBA, Economics or another relevant degree."],
+        ["Choose Career","Explore accounting, audit, taxation, finance, business analysis and management."],
+        ["Professional Qualifications","Explore CA, CMA, CS, CFA or other relevant qualifications and their eligibility."],
+        ["MBA Option","Prepare for CAT or other accepted MBA entrance tests, depending on the institution."],
+        ["Apply","Build experience through internships and suitable entry-level roles."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete MBA / Master's","Complete MBA, M.Com, Economics, Finance or a relevant postgraduate course."],
+        ["Choose Specialisation","Finance, marketing, HR, operations, analytics or entrepreneurship."],
+        ["Gain Experience","Build project, communication and management experience."],
+        ["Career Options","Explore financial analyst, manager, consultant, accountant and business roles."]
+      ]
+    }
+  }
+},
+
+creative: {
+  name: "Creative Careers",
+  emoji: "🎨",
+  short: "Graphic Designer, Animator and Video Editor",
+  description: "Explore design, animation, media and digital content careers.",
+  note: "Creative careers may be entered through degrees, diplomas, recognised training or strong portfolios. Course duration and admission rules vary by institution.",
+  links: [
+    ["NID","https://www.nid.edu/"],
+    ["UCEED","https://www.uceed.iitb.ac.in/"],
+    ["Skill India Digital","https://www.skillindiadigital.gov.in/"]
+  ],
+  stages: {
+    after10: {
+      steps: [
+        ["Complete Class 10","Pass Class 10."],
+        ["Choose Class 11–12","Choose any suitable stream according to your interests and future course requirements."],
+        ["Practise Creativity","Explore drawing, photography, storytelling and basic design."],
+        ["Learn Digital Tools","Start with beginner-friendly design and editing tools."],
+        ["Create a Portfolio","Save your original work and practise regularly."]
+      ]
+    },
+    after12: {
+      steps: [
+        ["Complete Class 12","Check the eligibility of your chosen design or media programme."],
+        ["Choose a Course","Explore B.Des, BA Design, Animation, Multimedia, Film or related programmes."],
+        ["Entrance Exams","Some design institutions use UCEED, NID DAT or their own admission processes."],
+        ["Build Portfolio","Prepare original design, animation, photography or editing projects."],
+        ["Internship","Gain experience through suitable supervised projects and internships."]
+      ]
+    },
+    graduation: {
+      steps: [
+        ["Complete Graduation","Complete a relevant design, arts, media or other degree."],
+        ["Choose Specialisation","Graphic design, UI/UX, animation, video editing, illustration or motion graphics."],
+        ["Build Professional Portfolio","Show original work, project process and skills."],
+        ["Apply for Jobs","Explore designer, animator, editor and digital media roles."]
+      ]
+    },
+    postgraduation: {
+      steps: [
+        ["Complete Master's Degree","Explore M.Des, MA Design, animation, film or media programmes."],
+        ["Advanced Specialisation","Develop advanced design, creative direction, research or production skills."],
+        ["Build Strong Portfolio","Complete professional-quality projects."],
+        ["Career Options","Explore senior designer, art director, creative lead, educator or researcher roles."]
+      ]
+    }
+  }
+}
+
+};
+
+const grid = document.getElementById("categoryGrid");
+const search = document.getElementById("careerSearch");
+const flowContent = document.getElementById("flowContent");
+
+let selectedCareer = "government";
+let selectedStage = "after10";
+
+const stageNames = {
+  after10: "After Class 10",
+  after12: "After Class 12",
+  graduation: "After Graduation",
+  postgraduation: "After Post Graduation"
+};
+
+function renderCategories(filter = "") {
+  grid.innerHTML = "";
+
+  Object.entries(careers).forEach(([key, career]) => {
+    const text = (career.name + " " + career.short).toLowerCase();
+
+    if (!text.includes(filter.toLowerCase())) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "category-card" +
+      (selectedCareer === key ? " active" : "");
+
+    button.innerHTML = `
+      <span class="emoji">${career.emoji}</span>
+      <strong>${career.name}</strong>
+      <small>${career.short}</small>
+    `;
+
+    button.addEventListener("click", () => {
+      selectedCareer = key;
+      renderCategories(search.value);
+      renderFlowchart();
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+function renderFlowchart() {
+  const career = careers[selectedCareer];
+  const stage = career.stages[selectedStage];
+
+  document.getElementById("selectedCareerTitle").textContent =
+    career.emoji + " " + career.name;
+
+  document.getElementById("selectedCareerDescription").textContent =
+    career.description;
+
+  document.getElementById("flowTitle").textContent =
+    career.name + " " + stageNames[selectedStage] + " Flowchart";
+
+  document.getElementById("careerNote").textContent =
+    "Important: " + career.note;
+
+  flowContent.innerHTML = "";
+
+  stage.steps.forEach((step, index) => {
+    const node = document.createElement("div");
+
+    node.className = "flow-node" +
+      (index === stage.steps.length - 1 ? " success" : "");
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      (index === stage.steps.length - 1 ? "🎯 " : "") +
+      "STEP " + (index + 1) + ": " + step[0];
+
+    const description = document.createElement("p");
+    description.textContent = step[1];
+
+    node.appendChild(heading);
+    node.appendChild(description);
+    flowContent.appendChild(node);
+
+    if (index !== stage.steps.length - 1) {
+      const arrow = document.createElement("div");
+      arrow.className = "flow-arrow";
+      arrow.textContent = "↓";
+      flowContent.appendChild(arrow);
+    }
+  });
+
+  const links = document.getElementById("officialLinks");
+  links.innerHTML = "";
+
+  career.links.forEach(([name, url]) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = name + " ↗";
+    links.appendChild(a);
+  });
+}
+
+document.querySelectorAll(".stage-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedStage = button.dataset.stage;
+
+    document.querySelectorAll(".stage-btn").forEach(btn => {
+      btn.classList.toggle("active", btn === button);
+    });
+
+    renderFlowchart();
+  });
+});
+
+search.addEventListener("input", () => {
+  renderCategories(search.value);
+});
+
+renderCategories();
+renderFlowchart();
+</script>
+
+</body>
+</html>

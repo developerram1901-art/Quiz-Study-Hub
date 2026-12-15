@@ -1,0 +1,2425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone 50 Pro</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#080d1b;--card:#131d32;--text:#fff;
+ --muted:#aab5ca;--primary:#7c5cff;--accent:#00d4ff;
+}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+ padding:20px 5%;display:flex;justify-content:space-between;
+ align-items:center;background:#111a2c;
+ position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #27334b;
+}
+.logo{font-size:25px;font-weight:bold;color:#9c83ff}
+.logo span{color:#00d4ff}
+button{
+ border:0;padding:11px 17px;border-radius:9px;
+ background:var(--primary);color:white;cursor:pointer;
+ font-weight:bold;
+}
+button:hover{opacity:.85}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav button{background:#25314b}
+.container{padding:25px 5%;max-width:1500px;margin:auto}
+.hero{
+ background:linear-gradient(120deg,#4227a7,#087d9c);
+ padding:35px;border-radius:20px;margin-bottom:25px;
+}
+.hero h1{font-size:35px;margin-bottom:12px}
+.hero p{color:#e2eaff;line-height:1.6}
+.stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:15px;margin:20px 0;
+}
+.stat,.panel,.game-card{
+ background:var(--card);padding:20px;border-radius:15px;
+ border:1px solid #283550;
+}
+.stat h3{color:var(--muted);font-size:14px}
+.stat strong{display:block;font-size:25px;margin-top:10px}
+.section-title{margin:25px 0 15px;font-size:23px}
+.game-grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+ gap:15px;
+}
+.game-card{cursor:pointer;transition:.2s}
+.game-card:hover{transform:translateY(-5px);border-color:#8c72ff}
+.game-icon{font-size:40px;margin-bottom:12px}
+.game-card h3{margin-bottom:7px}
+.game-card p{color:var(--muted);font-size:13px}
+.game-card button{width:100%;margin-top:15px}
+#gameScreen{display:none}
+#gameArea{
+ min-height:300px;background:#0b1324;padding:20px;
+ border-radius:15px;margin-top:20px;text-align:center;
+}
+#gameArea canvas{max-width:100%;background:#fff;border-radius:8px}
+#gameArea input{padding:10px;border-radius:8px;margin:8px}
+#gameArea button{margin:5px}
+.progress{
+ height:12px;background:#29354d;border-radius:20px;
+ overflow:hidden;margin-top:10px;
+}
+.progress div{height:100%;background:#00d4ff;width:0%}
+.badge{
+ display:inline-block;padding:8px 12px;background:#283654;
+ border-radius:20px;margin:5px;font-size:13px;
+}
+footer{text-align:center;padding:30px;color:var(--muted)}
+.light{
+ --bg:#edf1fa;--card:#fff;--text:#182238;--muted:#59657b;
+}
+@media(max-width:600px){
+ header{align-items:flex-start;gap:15px;flex-direction:column}
+ .hero h1{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🎮 Game<span>Zone</span> 50 Pro</div>
+ <nav>
+  <button onclick="showHome()">Home</button>
+  <button onclick="showProfile()">Profile</button>
+  <button onclick="showAchievements()">Achievements</button>
+  <button onclick="toggleTheme()">Theme</button>
+ </nav>
+</header>
+
+<div class="container">
+
+<section id="homeScreen">
+
+ <div class="hero">
+  <h1>Welcome to GameZone 50 Pro!</h1>
+  <p>Play games, earn XP, collect coins, unlock badges and become a gaming champion.</p>
+  <br>
+  <button onclick="showProfile()">My Profile</button>
+  <button onclick="dailyReward()">Daily Reward 🎁</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><h3>⭐ TOTAL XP</h3><strong id="xp">0</strong></div>
+  <div class="stat"><h3>🏆 LEVEL</h3><strong id="level">1</strong></div>
+  <div class="stat"><h3>🪙 COINS</h3><strong id="coins">100</strong></div>
+  <div class="stat"><h3>🎮 GAMES PLAYED</h3><strong id="played">0</strong></div>
+ </div>
+
+ <div class="panel">
+  <h3>Level Progress</h3>
+  <div class="progress"><div id="levelProgress"></div></div>
+  <p id="levelText" style="margin-top:8px;color:var(--muted)">0 / 100 XP</p>
+ </div>
+
+ <h2 class="section-title">🔥 All Games</h2>
+ <div class="game-grid" id="gameGrid"></div>
+
+ <h2 class="section-title">🏆 Leaderboard</h2>
+ <div class="panel" id="leaderboard">No players yet.</div>
+
+</section>
+
+<section id="gameScreen">
+ <button onclick="showHome()">⬅ Back to Games</button>
+ <h2 class="section-title" id="gameTitle">Game</h2>
+ <div id="gameArea"></div>
+</section>
+
+<section id="profileScreen" style="display:none">
+ <h2 class="section-title">👤 Player Profile</h2>
+ <div class="panel">
+  <label>Player Name</label><br><br>
+  <input id="playerName" placeholder="Enter your name">
+  <button onclick="saveName()">Save Name</button>
+  <h3 style="margin-top:20px" id="profileName">Player</h3>
+  <p id="profileStats"></p>
+ </div>
+</section>
+
+<section id="achievementScreen" style="display:none">
+ <h2 class="section-title">🏅 Achievements & Badges</h2>
+ <div class="panel" id="badges"></div>
+ <h2 class="section-title">🎯 Daily Challenges</h2>
+ <div class="panel" id="challenges"></div>
+</section>
+
+</div>
+
+<footer>GameZone 50 Pro | Made with HTML, CSS & JavaScript</footer>
+
+<script>
+
+// ===== PLAYER DATA SYSTEM =====
+
+let player = JSON.parse(localStorage.getItem("gz_player")) || {
+ name:"Player",
+ xp:0,
+ coins:100,
+ played:0,
+ wins:0,
+ scores:{},
+ lastReward:"",
+ completed:[]
+};
+
+function savePlayer(){
+ localStorage.setItem("gz_player",JSON.stringify(player));
+ updateDashboard();
+}
+
+function updateDashboard(){
+ document.getElementById("xp").textContent=player.xp;
+ document.getElementById("coins").textContent=player.coins;
+ document.getElementById("played").textContent=player.played;
+
+ let level=Math.floor(player.xp/100)+1;
+ let progress=player.xp%100;
+
+ document.getElementById("level").textContent=level;
+ document.getElementById("levelProgress").style.width=progress+"%";
+ document.getElementById("levelText").textContent=progress+" / 100 XP";
+
+ document.getElementById("profileName").textContent=player.name;
+ document.getElementById("profileStats").textContent=
+ "Level: "+level+" | XP: "+player.xp+
+ " | Coins: "+player.coins+
+ " | Games Played: "+player.played;
+
+ document.getElementById("playerName").value=player.name;
+ updateLeaderboard();
+}
+
+function saveName(){
+ let name=document.getElementById("playerName").value.trim();
+ if(!name)return alert("Please enter your name");
+ player.name=name;
+ savePlayer();
+ alert("Profile updated!");
+}
+
+function addXP(amount){
+ player.xp+=amount;
+ savePlayer();
+}
+
+function addCoins(amount){
+ player.coins+=amount;
+ savePlayer();
+}
+
+function gameFinished(won=true){
+ player.played++;
+ if(won){
+  player.wins++;
+  addXP(20);
+  addCoins(10);
+ }else{
+  addXP(5);
+ }
+ savePlayer();
+}
+
+function dailyReward(){
+ let today=new Date().toDateString();
+ if(player.lastReward===today){
+  alert("You have already collected today's reward!");
+  return;
+ }
+ player.lastReward=today;
+ player.coins+=50;
+ player.xp+=20;
+ savePlayer();
+ alert("🎁 Daily Reward: 50 Coins + 20 XP!");
+}
+
+// ===== NAVIGATION =====
+
+function hideScreens(){
+ document.getElementById("homeScreen").style.display="none";
+ document.getElementById("gameScreen").style.display="none";
+ document.getElementById("profileScreen").style.display="none";
+ document.getElementById("achievementScreen").style.display="none";
+}
+
+function showHome(){
+ hideScreens();
+ document.getElementById("homeScreen").style.display="block";
+}
+
+function showProfile(){
+ hideScreens();
+ document.getElementById("profileScreen").style.display="block";
+ updateDashboard();
+}
+
+function showAchievements(){
+ hideScreens();
+ document.getElementById("achievementScreen").style.display="block";
+ renderAchievements();
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("gz_theme",
+ document.body.classList.contains("light")?"light":"dark");
+}
+
+// ===== 50 GAMES DATABASE =====
+
+const games=[
+ ["Guess The Number","🔢","guess"],
+ ["Rock Paper Scissors","✊","rps"],
+ ["Dice Roller","🎲","dice"],
+ ["Coin Toss","🪙","coin"],
+ ["Math Challenge","➕","math"],
+ ["Memory Test","🧠","memory"],
+ ["Typing Speed","⌨️","typing"],
+ ["Color Match","🎨","color"],
+ ["Word Scramble","🔤","scramble"],
+ ["Number Memory","🔢","number"],
+ ["Click Speed","🖱️","click"],
+ ["Reaction Test","⚡","reaction"],
+ ["Tic Tac Toe","⭕","tictactoe"],
+ ["Hangman","📝","hangman"],
+ ["Quiz Master","❓","quiz"],
+ ["Higher Or Lower","📈","higher"],
+ ["Odd Even","🔣","oddeven"],
+ ["Prime Number","🔢","prime"],
+ ["Palindrome Test","🔄","palindrome"],
+ ["Rock Paper Scissors Pro","🥇","rpspro"],
+ ["Mini Calculator","🧮","calculator"],
+ ["Unit Converter","📏","converter"],
+ ["Random Password","🔐","password"],
+ ["Lucky Wheel","🎡","wheel"],
+ ["Treasure Hunt","💎","treasure"],
+ ["Grid Runner","🏃","grid"],
+ ["Simon Says","🟢","simon"],
+ ["Pattern Memory","🔷","pattern"],
+ ["Fast Counting","🔢","counting"],
+ ["Word Counter","📖","wordcount"],
+ ["Catch The Box","📦","catch"],
+ ["Target Practice","🎯","target"],
+ ["Mini Pong","🏓","pong"],
+ ["Snake Game","🐍","snake"],
+ ["2048 Mini","🔢","game2048"],
+ ["Sudoku Mini","🔢","sudoku"],
+ ["Minesweeper Mini","💣","mines"],
+ ["Whack A Mole","🔨","mole"],
+ ["Basketball Shot","🏀","basketball"],
+ ["Football Penalty","⚽","football"],
+ ["Car Dodge","🚗","car"],
+ ["Space Shooter","🚀","space"],
+ ["Flappy Bird Mini","🐦","flappy"],
+ ["Breakout","🧱","breakout"],
+ ["Maze Runner","🌀","maze"],
+ ["Color Memory","🌈","colormemory"],
+ ["Card Match","🃏","cards"],
+ ["Dice Battle","⚔️","battle"],
+ ["Fishing Game","🎣","fishing"],
+ ["Treasure Clicker","💰","clicker"]
+];
+
+// ===== GAME MENU =====
+
+function renderGames(){
+ let grid=document.getElementById("gameGrid");
+ grid.innerHTML="";
+ games.forEach((g,i)=>{
+  let card=document.createElement("div");
+  card.className="game-card";
+  card.innerHTML=`
+   <div class="game-icon">${g[1]}</div>
+   <h3>${i+1}. ${g[0]}</h3>
+   <p>Play and earn XP rewards</p>
+   <button>Play Now ▶</button>
+  `;
+  card.onclick=()=>startGame(g[2],g[0]);
+  grid.appendChild(card);
+ });
+}
+
+// ===== LEADERBOARD =====
+
+function updateLeaderboard(){
+ let board=document.getElementById("leaderboard");
+ board.innerHTML=`
+ <div style="display:flex;justify-content:space-between;padding:10px">
+  <b>Player</b><b>XP</b>
+ </div>
+ <div style="display:flex;justify-content:space-between;padding:10px;background:#263451;border-radius:8px">
+  <span>🏆 ${player.name}</span><b>${player.xp}</b>
+ </div>
+ <p style="color:var(--muted);margin-top:10px">
+  Local leaderboard: scores saved on this device.
+ </p>`;
+}
+
+// ===== ACHIEVEMENTS =====
+
+function renderAchievements(){
+ let list=[
+  ["🎮 First Game","Play your first game",player.played>=1],
+  ["⭐ XP Starter","Earn 100 XP",player.xp>=100],
+  ["🏆 Level 5","Reach level 5",player.xp>=400],
+  ["🪙 Coin Collector","Collect 500 coins",player.coins>=500],
+  ["🔥 Gaming Fan","Play 10 games",player.played>=10],
+  ["🥇 Champion","Win 10 games",player.wins>=10]
+ ];
+ document.getElementById("badges").innerHTML=list.map(x=>
+  `<div class="badge" style="opacity:${x[2]?1:.4}">
+   ${x[0]} — ${x[1]} ${x[2]?"✓":"🔒"}
+  </div>`
+ ).join("");
+
+ document.getElementById("challenges").innerHTML=`
+  <p>🎯 Play 3 games: ${Math.min(player.played,3)}/3</p>
+  <p>⭐ Earn 50 XP: ${Math.min(player.xp,50)}/50</p>
+  <p>🪙 Collect 100 coins: ${Math.min(player.coins,100)}/100</p>
+ `;
+}
+
+// ===== INITIALIZATION =====
+
+function initializeGameZone(){
+ if(localStorage.getItem("gz_theme")==="light"){
+  document.body.classList.add("light");
+ }
+ renderGames();
+ updateDashboard();
+}
+
+initializeGameZone();
+
+// ===== MAIN GAME ENGINE =====
+
+let currentGame="";
+let gameDone=false;
+
+function startGame(id,title){
+ currentGame=id;
+ gameDone=false;
+
+ hideScreens();
+ document.getElementById("gameScreen").style.display="block";
+ document.getElementById("gameTitle").textContent=title;
+
+ let area=document.getElementById("gameArea");
+ area.innerHTML="";
+
+ const handlers={
+  guess:gameGuess,
+  rps:gameRPS,
+  dice:gameDice,
+  coin:gameCoin,
+  math:gameMath,
+  memory:gameMemory,
+  typing:gameTyping,
+  color:gameColor,
+  scramble:gameScramble,
+  number:gameNumber
+ };
+
+ if(handlers[id]){
+  handlers[id]();
+ }else{
+  area.innerHTML=`
+   <h2>Coming in Part 4 or Part 5!</h2>
+   <p>This game will be available in the next parts.</p>
+  `;
+ }
+}
+
+function finishGame(won=true){
+ if(gameDone)return;
+ gameDone=true;
+ gameFinished(won);
+ let area=document.getElementById("gameArea");
+ area.innerHTML+=`
+  <div style="margin-top:20px;padding:15px;background:#203b34;border-radius:10px">
+   <h2>${won?"🎉 Congratulations!":"Game Over!"}</h2>
+   <p>${won?"You earned 20 XP and 10 coins!":"You earned 5 XP!"}</p>
+   <button onclick="startGame(currentGame,document.getElementById('gameTitle').textContent)">Play Again</button>
+   <button onclick="showHome()">Back to Games</button>
+  </div>
+ `;
+}
+
+// ===== GAME 1: GUESS THE NUMBER =====
+
+function gameGuess(){
+ let answer=Math.floor(Math.random()*100)+1;
+ let attempts=0;
+
+ document.getElementById("gameArea").innerHTML=`
+  <h2>🔢 Guess The Number</h2>
+  <p>Guess a number between 1 and 100.</p>
+  <br>
+  <input type="number" id="guessInput" min="1" max="100" placeholder="Your number">
+  <button onclick="checkGuess()">Check</button>
+  <h3 id="guessMessage">Good luck!</h3>
+  <p id="guessAttempts">Attempts: 0</p>
+ `;
+
+ window.checkGuess=function(){
+  if(gameDone)return;
+  let n=Number(document.getElementById("guessInput").value);
+  if(!Number.isInteger(n)||n<1||n>100){
+   document.getElementById("guessMessage").textContent="Enter a number from 1 to 100.";
+   return;
+  }
+  attempts++;
+  document.getElementById("guessAttempts").textContent="Attempts: "+attempts;
+
+  if(n===answer){
+   document.getElementById("guessMessage").textContent="Correct! 🎉";
+   finishGame(true);
+  }else{
+   document.getElementById("guessMessage").textContent=
+    n<answer?"Too low! Try higher.":"Too high! Try lower.";
+  }
+ };
+}
+
+// ===== GAME 2: ROCK PAPER SCISSORS =====
+
+function gameRPS(){
+ document.getElementById("gameArea").innerHTML=`
+  <h2>✊ Rock Paper Scissors</h2>
+  <p>Choose your move!</p><br>
+  <button onclick="playRPS('Rock')">✊ Rock</button>
+  <button onclick="playRPS('Paper')">✋ Paper</button>
+  <button onclick="playRPS('Scissors')">✌️ Scissors</button>
+  <h3 id="rpsResult">Waiting for your move...</h3>
+ `;
+
+ window.playRPS=function(user){
+  if(gameDone)return;
+  let options=["Rock","Paper","Scissors"];
+  let computer=options[Math.floor(Math.random()*3)];
+  let result="";
+
+  if(user===computer)result="Draw!";
+  else if(
+   (user==="Rock"&&computer==="Scissors")||
+   (user==="Paper"&&computer==="Rock")||
+   (user==="Scissors"&&computer==="Paper")
+  )result="You Win!";
+  else result="Computer Wins!";
+
+  document.getElementById("rpsResult").innerHTML=
+   `You: ${user}<br>Computer: ${computer}<br><b>${result}</b>`;
+
+  if(result==="You Win!")finishGame(true);
+  else if(result==="Computer Wins!")finishGame(false);
+ };
+}
+
+// ===== GAME 3: DICE ROLLER =====
+
+function gameDice(){
+ document.getElementById("gameArea").innerHTML=`
+  <h2>🎲 Dice Roller</h2>
+  <p>Roll the dice. Try to get 6!</p>
+  <div id="diceResult" style="font-size:75px;margin:20px">🎲</div>
+  <button onclick="rollDice()">Roll Dice</button>
+ `;
+
+ window.rollDice=function(){
+  if(gameDone)return;
+  let n=Math.floor(Math.random()*6)+1;
+  let faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+  document.getElementById("diceResult").innerHTML=
+   faces[n-1]+"<br><small>You got "+n+"</small>";
+  if(n===6)finishGame(true);
+  else finishGame(false);
+ };
+}
+
+// ===== GAME 4: COIN TOSS =====
+
+function gameCoin(){
+ document.getElementById("gameArea").innerHTML=`
+  <h2>🪙 Coin Toss</h2>
+  <p>Choose Heads or Tails.</p><br>
+  <button onclick="tossCoin('Heads')">Heads</button>
+  <button onclick="tossCoin('Tails')">Tails</button>
+  <h2 id="coinResult">🪙</h2>
+ `;
+
+ window.tossCoin=function(choice){
+  if(gameDone)return;
+  let result=Math.random()<.5?"Heads":"Tails";
+  document.getElementById("coinResult").innerHTML=
+   `Result: ${result}<br>${choice===result?"You Win! 🎉":"Try Again!"}`;
+  finishGame(choice===result);
+ };
+}
+
+// ===== GAME 5: MATH CHALLENGE =====
+
+function gameMath(){
+ let a=Math.floor(Math.random()*20)+1;
+ let b=Math.floor(Math.random()*20)+1;
+ let answer=a+b;
+
+ document.getElementById("gameArea").innerHTML=`
+  <h2>➕ Math Challenge</h2>
+  <h1>${a} + ${b} = ?</h1>
+  <input type="number" id="mathAnswer" placeholder="Answer">
+  <button onclick="checkMath()">Submit</button>
+  <h3 id="mathResult"></h3>
+ `;
+
+ window.checkMath=function(){
+  if(gameDone)return;
+  let value=Number(document.getElementById("mathAnswer").value);
+  if(document.getElementById("mathAnswer").value===""){
+   document.getElementById("mathResult").textContent="Enter your answer.";
+   return;
+  }
+  let correct=value===answer;
+  document.getElementById("mathResult").textContent=
+   correct?"Correct answer! 🎉":"Correct answer was "+answer;
+  finishGame(correct);
+ };
+}
+
+// ===== GAME 6: MEMORY TEST =====
+
+function gameMemory(){
+ let sequence=[];
+ let userSequence=[];
+ let started=false;
+
+ for(let i=0;i<5;i++){
+  sequence.push(Math.floor(Math.random()*9)+1);
+ }
+
+ document.getElementById("gameArea").innerHTML=`
+  <h2>🧠 Memory Test</h2>
+  <p>Remember the numbers shown below.</p>
+  <h1 id="memoryDisplay">Ready?</h1>
+  <button id="memoryStart" onclick="showMemorySequence()">Start</button>
+  <div id="memoryInput" style="display:none">
+   <p>Enter the numbers in the same order, separated by commas.</p>
+   <input id="memoryAnswer" placeholder="Example: 1,2,3,4,5">
+   <button onclick="checkMemory()">Submit</button>
+  </div>
+ `;
+
+ window.showMemorySequence=function(){
+  if(started)return;
+  started=true;
+  document.getElementById("memoryStart").disabled=true;
+  document.getElementById("memoryDisplay").textContent=sequence.join("  ");
+
+  setTimeout(()=>{
+   if(gameDone)return;
+   document.getElementById("memoryDisplay").textContent="Now remember!";
+   document.getElementById("memoryInput").style.display="block";
+  },3000);
+ };
+
+ window.checkMemory=function(){
+  if(gameDone)return;
+  let input=document.getElementById("memoryAnswer").value
+   .split(",").map(x=>x.trim()).join(",");
+  let correct=sequence.join(",");
+  let won=input===correct;
+  document.getElementById("memoryDisplay").textContent=
+   won?"Perfect Memory! 🎉":"Correct sequence: "+correct;
+  finishGame(won);
+ };
+}
+
+// ===== GAME 7: TYPING SPEED =====
+
+function gameTyping(){
+ let sentence="Practice makes a person better every day.";
+ let startTime=0;
+
+ document.getElementById("gameArea").innerHTML=`
+  <h2>⌨️ Typing Speed Test</h2>
+  <p>Type the sentence exactly as shown:</p>
+  <h3 style="color:#00d4ff;margin:20px">${sentence}</h3>
+  <textarea id="typingInput" rows="3" style="width:90%;padding:12px" placeholder="Start typing..."></textarea>
+  <p id="typingTime">Time: 0 seconds</p>
+  <button onclick="checkTyping()">Submit</button>
+ `;
+
+ startTime=Date.now();
+
+ window.checkTyping=function(){
+  if(gameDone)return;
+  let typed=document.getElementById("typingInput").value.trim();
+  let seconds=Math.max(1,Math.round((Date.now()-startTime)/1000));
+  let correct=typed===sentence;
+  let words=sentence.split(" ").length;
+  let wpm=Math.round(words/(seconds/60));
+
+  document.getElementById("typingTime").textContent=
+   "Time: "+seconds+" seconds | Speed: "+wpm+" WPM";
+
+  if(!correct){
+   document.getElementById("typingTime").textContent+=" | Text does not match.";
+   return;
+  }
+  finishGame(true);
+ };
+}
+
+// ===== GAME 8: COLOR MATCH =====
+
+function gameColor(){
+ let colors=[
+  {name:"RED",color:"#ff3333"},
+  {name:"BLUE",color:"#3399ff"},
+  {name:"GREEN",color:"#22bb66"},
+  {name:"YELLOW",color:"#ffcc00"}
+ ];
+ let selected=colors[Math.floor(Math.random()*colors.length)];
+ let choices=[...colors].sort(()=>Math.random()-.5);
+
+ document.getElementById("gameArea").innerHTML=`
+  <h2>🎨 Color Match</h2>
+  <p>Choose the color shown below.</p>
+  <h1 style="color:${selected.color};font-size:50px;margin:20px">${selected.name}</h1>
+  <div id="colorButtons"></div>
+ `;
+
+ document.getElementById("colorButtons").innerHTML=choices.map(c=>
+  `<button onclick="chooseColor('${c.name}')"
+   style="background:${c.color};color:#111">${c.name}</button>`
+ ).join("");
+
+ window.chooseColor=function(name){
+  if(gameDone)return;
+  let won=name===selected.name;
+  document.getElementById("colorButtons").innerHTML=
+   won?"Correct! 🎉":"Wrong color!";
+  finishGame(won);
+ };
+}
+
+function gameScramble(){
+ let words=["JAVASCRIPT","COMPUTER","GAMING","PUZZLE","BROWSER","KEYBOARD"];
+ let word=words[Math.floor(Math.random()*words.length)];
+ let scrambled=word.split("").sort(()=>Math.random()-.5).join("");
+
+ if(scrambled===word){
+  scrambled=word.slice(1)+word[0];
+ }
+
+ document.getElementById("gameArea").innerHTML=`
+  <h2>🔤 Word Scramble</h2>
+  <p>Unscramble this word:</p>
+  <h1 style="letter-spacing:8px;margin:20px">${scrambled}</h1>
+  <input id="scrambleAnswer" placeholder="Enter correct word">
+  <button onclick="checkScramble()">Check</button>
+  <h3 id="scrambleResult"></h3>
+ `;
+
+ window.checkScramble=function(){
+  if(gameDone)return;
+  let answer=document.getElementById("scrambleAnswer").value.trim().toUpperCase();
+  let won=answer===word;
+  document.getElementById("scrambleResult").textContent=
+   won?"Correct! 🎉":"Correct word: "+word;
+  finishGame(won);
+ };
+}
+
+// ===== GAME 10: NUMBER MEMORY =====
+
+function gameNumber(){
+ let number=String(Math.floor(10000+Math.random()*90000));
+
+ document.getElementById("gameArea").innerHTML=`
+  <h2>🔢 Number Memory</h2>
+  <p>Remember this 5-digit number.</p>
+  <h1 id="numberDisplay" style="font-size:45px;margin:25px">${number}</h1>
+  <button id="numberStart" onclick="hideNumber()">Start</button>
+  <div id="numberForm" style="display:none">
+   <input id="numberAnswer" placeholder="Enter the number">
+   <button onclick="checkNumberMemory()">Submit</button>
+  </div>
+ `;
+
+ window.hideNumber=function(){
+  document.getElementById("numberStart").disabled=true;
+  document.getElementById("numberDisplay").textContent="?????";
+  setTimeout(()=>{
+   if(gameDone)return;
+   document.getElementById("numberForm").style.display="block";
+  },3000);
+ };
+
+ window.checkNumberMemory=function(){
+  if(gameDone)return;
+  let answer=document.getElementById("numberAnswer").value.trim();
+  let won=answer===number;
+  document.getElementById("numberDisplay").textContent=number;
+  finishGame(won);
+ };
+}
+
+// ===== GAME 11: CLICK SPEED =====
+
+function gameClick(){
+ let clicks=0,started=false,start=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🖱️ Click Speed</h2>
+ <p>Click the button as many times as possible in 10 seconds.</p>
+ <h1 id="clickCount">0</h1>
+ <button id="clickBtn" onclick="countClick()">START</button>
+ <h3 id="clickTimer">Ready?</h3>`;
+
+ window.countClick=function(){
+  if(gameDone)return;
+  if(!started){
+   started=true;start=Date.now();
+   let end=start+10000;
+   let timer=setInterval(()=>{
+    let left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    document.getElementById("clickTimer").textContent=left+" seconds left";
+    if(left<=0){
+     clearInterval(timer);
+     document.getElementById("clickBtn").disabled=true;
+     document.getElementById("clickTimer").textContent="Finished!";
+     finishGame(clicks>=15);
+    }
+   },200);
+  }
+  clicks++;
+  document.getElementById("clickCount").textContent=clicks;
+ };
+}
+// ===== GAME 12: REACTION TEST =====
+
+function gameReaction(){
+ let ready=false,begin=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>⚡ Reaction Test</h2>
+ <p>Wait for the green screen, then click quickly.</p>
+ <button id="reactionBtn" style="width:80%;height:150px;background:#a33"
+ onclick="reactionClick()">Wait...</button>
+ <h3 id="reactionResult"></h3>`;
+
+ let delay=1500+Math.random()*3000;
+ setTimeout(()=>{
+  if(gameDone)return;
+  ready=true;begin=Date.now();
+  document.getElementById("reactionBtn").style.background="#16a34a";
+  document.getElementById("reactionBtn").textContent="CLICK NOW!";
+ },delay);
+
+ window.reactionClick=function(){
+  if(gameDone)return;
+  if(!ready){
+   document.getElementById("reactionResult").textContent="Too early! Try again.";
+   return;
+  }
+  let ms=Date.now()-begin;
+  document.getElementById("reactionResult").textContent=ms+" ms";
+  finishGame(ms<500);
+ };
+}
+
+// ===== GAME 13: TIC TAC TOE =====
+
+function gameTicTacToe(){
+ let board=["","","","","","","","",""];
+ let turn="X";
+ let over=false;
+
+ document.getElementById("gameArea").innerHTML=`
+ <h2>⭕ Tic Tac Toe</h2>
+ <p id="ticStatus">Your turn: X</p>
+ <div id="ticBoard" style="display:grid;grid-template-columns:repeat(3,80px);gap:5px;justify-content:center;margin:20px">
+ ${board.map((_,i)=>`<button style="height:80px;font-size:30px" onclick="ticMove(${i})"></button>`).join("")}
+ </div>`;
+
+ function checkWinner(){
+  let lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for(let line of lines){
+   if(board[line[0]]&&board[line[0]]===board[line[1]]&&board[line[1]]===board[line[2]])return board[line[0]];
+  }
+  return board.every(Boolean)?"Draw":null;
+ }
+
+ window.ticMove=function(i){
+  if(gameDone||over||board[i])return;
+  board[i]="X";
+  draw();
+  let result=checkWinner();
+  if(result){end(result);return;}
+
+  let empty=board.map((v,i)=>v===""?i:-1).filter(i=>i!==-1);
+  if(empty.length){
+   let move=empty[Math.floor(Math.random()*empty.length)];
+   board[move]="O";
+  }
+  draw();
+  result=checkWinner();
+  if(result)end(result);
+ };
+
+ function draw(){
+  document.querySelectorAll("#ticBoard button").forEach((b,i)=>b.textContent=board[i]);
+ }
+
+ function end(result){
+  over=true;
+  document.getElementById("ticStatus").textContent=
+   result==="X"?"You Win!":result==="O"?"Computer Wins!":"Draw!";
+  finishGame(result==="X");
+ }
+}
+
+// ===== GAME 14: HANGMAN =====
+
+function gameHangman(){
+ let words=["APPLE","ORANGE","PLANET","SCHOOL","GARDEN","PYTHON"];
+ let word=words[Math.floor(Math.random()*words.length)];
+ let guessed=[],wrong=0;
+
+ document.getElementById("gameArea").innerHTML=`
+ <h2>📝 Hangman</h2>
+ <h1 id="hangWord"></h1>
+ <p id="hangWrong">Wrong guesses: 0 / 6</p>
+ <div id="hangKeys" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:15px">
+ ${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>`<button onclick="hangGuess('${c}')">${c}</button>`).join("")}
+ </div>`;
+
+ function draw(){
+  document.getElementById("hangWord").textContent=
+   word.split("").map(c=>guessed.includes(c)?c:"_").join(" ");
+ }
+ draw();
+
+ window.hangGuess=function(c){
+  if(gameDone||guessed.includes(c))return;
+  guessed.push(c);
+  if(!word.includes(c))wrong++;
+  draw();
+  document.getElementById("hangWrong").textContent="Wrong guesses: "+wrong+" / 6";
+  let won=word.split("").every(c=>guessed.includes(c));
+  if(won)finishGame(true);
+  else if(wrong>=6)finishGame(false);
+ };
+}
+
+// ===== GAME 15: QUIZ MASTER =====
+
+function gameQuiz(){
+ let questions=[
+  ["What does HTML stand for?",["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup"],0],
+  ["Which is a programming language?",["Chrome","JavaScript","Google"],1],
+  ["How many days are in a week?",["5","6","7"],2],
+  ["Which planet is called Red Planet?",["Mars","Earth","Venus"],0],
+  ["Which device is used to type?",["Mouse","Keyboard","Monitor"],1]
+ ];
+ let index=0,score=0;
+
+ function show(){
+  let q=questions[index];
+  document.getElementById("gameArea").innerHTML=`
+  <h2>❓ Quiz Master</h2>
+  <p>Question ${index+1} / ${questions.length}</p>
+  <h3>${q[0]}</h3>
+  ${q[1].map((a,i)=>`<button onclick="quizAnswer(${i})">${a}</button>`).join("<br><br>")}
+  <h3>Score: ${score}</h3>`;
+ }
+ window.quizAnswer=function(choice){
+  if(gameDone)return;
+  if(choice===questions[index][2])score++;
+  index++;
+  if(index>=questions.length){
+   document.getElementById("gameArea").innerHTML=
+    `<h2>Quiz Complete!</h2><h1>${score} / 5</h1>`;
+   finishGame(score>=3);
+  }else show();
+ };
+ show();
+}
+
+// ===== GAME 16: HIGHER OR LOWER =====
+
+function gameHigher(){
+ let current=Math.floor(Math.random()*10)+1;
+ let rounds=0,score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>📈 Higher Or Lower</h2>
+ <h1 id="higherNumber">${current}</h1>
+ <p>Will the next number be higher or lower?</p>
+ <button onclick="higherGuess('higher')">Higher ⬆️</button>
+ <button onclick="higherGuess('lower')">Lower ⬇️</button>
+ <h3 id="higherStatus"></h3>`;
+
+ window.higherGuess=function(choice){
+  if(gameDone)return;
+  let next=Math.floor(Math.random()*10)+1;
+  let correct=next>current? "higher":next<current?"lower":"same";
+  let won=choice===correct;
+  document.getElementById("higherStatus").textContent=
+   "Next number: "+next+" | "+(won?"Correct!":"Wrong!");
+  rounds++;
+  if(won)score++;
+  current=next;
+  document.getElementById("higherNumber").textContent=current;
+  if(rounds>=5)finishGame(score>=3);
+ };
+}
+
+// ===== GAME 17: ODD EVEN =====
+
+function gameOddEven(){
+ let n=Math.floor(Math.random()*100)+1;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔣 Odd Even</h2>
+ <h1>${n}</h1>
+ <p>Is this number odd or even?</p>
+ <button onclick="oddEven('odd')">Odd</button>
+ <button onclick="oddEven('even')">Even</button>
+ <h3 id="oddResult"></h3>`;
+
+ window.oddEven=function(choice){
+  if(gameDone)return;
+  let correct=n%2===0?"even":"odd";
+  let won=choice===correct;
+  document.getElementById("oddResult").textContent=
+   won?"Correct! 🎉":"Wrong! It was "+correct;
+  finishGame(won);
+ };
+}
+
+// ===== GAME 18: PRIME NUMBER =====
+
+function gamePrime(){
+ let n=Math.floor(Math.random()*40)+2;
+ let isPrime=true;
+ for(let i=2;i<=Math.sqrt(n);i++){
+  if(n%i===0){isPrime=false;break;}
+ }
+
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔢 Prime Number</h2>
+ <h1>${n}</h1>
+ <p>Is this a prime number?</p>
+ <button onclick="primeAnswer(true)">Yes</button>
+ <button onclick="primeAnswer(false)">No</button>
+ <h3 id="primeResult"></h3>`;
+
+ window.primeAnswer=function(answer){
+  if(gameDone)return;
+  let won=answer===isPrime;
+  document.getElementById("primeResult").textContent=
+   won?"Correct!":"Answer: "+(isPrime?"Prime":"Not Prime");
+  finishGame(won);
+ };
+}
+
+// ===== GAME 19: PALINDROME TEST =====
+
+function gamePalindrome(){
+ let words=["LEVEL","RADAR","APPLE","MADAM","WORLD","CIVIC"];
+ let word=words[Math.floor(Math.random()*words.length)];
+ let isPalindrome=word===word.split("").reverse().join("");
+
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔄 Palindrome Test</h2>
+ <h1>${word}</h1>
+ <p>Is this word a palindrome?</p>
+ <button onclick="palindromeAnswer(true)">Yes</button>
+ <button onclick="palindromeAnswer(false)">No</button>`;
+
+ window.palindromeAnswer=function(answer){
+  if(gameDone)return;
+  finishGame(answer===isPalindrome);
+ };
+}
+
+// ===== GAME 20: ROCK PAPER SCISSORS PRO =====
+
+function gameRPSPro(){
+ let playerScore=0,computerScore=0,round=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🥇 Rock Paper Scissors Pro</h2>
+ <p>First to win 3 rounds is champion!</p>
+ <h3 id="proScore">You 0 - 0 Computer</h3>
+ <button onclick="rpsPro('Rock')">✊ Rock</button>
+ <button onclick="rpsPro('Paper')">✋ Paper</button>
+ <button onclick="rpsPro('Scissors')">✌️ Scissors</button>
+ <h3 id="proResult"></h3>`;
+
+ window.rpsPro=function(choice){
+  if(gameDone)return;
+  let options=["Rock","Paper","Scissors"];
+  let cpu=options[Math.floor(Math.random()*3)];
+  let result="Draw";
+  if(choice!==cpu){
+   if((choice==="Rock"&&cpu==="Scissors")||
+      (choice==="Paper"&&cpu==="Rock")||
+      (choice==="Scissors"&&cpu==="Paper")){
+    playerScore++;result="You win this round!";
+   }else{
+    computerScore++;result="Computer wins this round!";
+   }
+  }
+  round++;
+  document.getElementById("proScore").textContent=
+   `You ${playerScore} - ${computerScore} Computer`;
+  document.getElementById("proResult").textContent=
+   `You chose ${choice}, computer chose ${cpu}. ${result}`;
+
+  if(playerScore>=3||computerScore>=3){
+   finishGame(playerScore>computerScore);
+  }
+ };
+}
+
+// ===== GAME 21: MINI CALCULATOR =====
+
+function gameCalculator(){
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🧮 Mini Calculator</h2>
+ <input id="calcA" type="number" placeholder="First number">
+ <select id="calcOp">
+  <option value="+">+</option><option value="-">−</option>
+  <option value="*">×</option><option value="/">÷</option>
+ </select>
+ <input id="calcB" type="number" placeholder="Second number">
+ <button onclick="calculate()">Calculate</button>
+ <h2 id="calcResult"></h2>`;
+
+ window.calculate=function(){
+  let a=Number(document.getElementById("calcA").value);
+  let b=Number(document.getElementById("calcB").value);
+  let op=document.getElementById("calcOp").value;
+  if(document.getElementById("calcA").value===""||
+     document.getElementById("calcB").value==="")return;
+  if(op==="/"&&b===0){
+   document.getElementById("calcResult").textContent="Cannot divide by zero";
+   return;
+  }
+  let result=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b;
+  document.getElementById("calcResult").textContent="Result: "+result;
+ };
+}
+
+// ===== GAME 22: UNIT CONVERTER =====
+
+function gameConverter(){
+ document.getElementById("gameArea").innerHTML=`
+ <h2>📏 Unit Converter</h2>
+ <input id="convertValue" type="number" placeholder="Enter value">
+ <select id="convertType">
+  <option value="km">Kilometres to Miles</option>
+  <option value="mile">Miles to Kilometres</option>
+  <option value="kg">Kilograms to Pounds</option>
+  <option value="pound">Pounds to Kilograms</option>
+  <option value="c">Celsius to Fahrenheit</option>
+  <option value="f">Fahrenheit to Celsius</option>
+ </select>
+ <button onclick="convertUnit()">Convert</button>
+ <h2 id="convertResult"></h2>`;
+
+ window.convertUnit=function(){
+  let v=Number(document.getElementById("convertValue").value);
+  if(document.getElementById("convertValue").value==="")return;
+  let t=document.getElementById("convertType").value;
+  let result={
+   km:v*.621371,mile:v/ .621371,
+   kg:v*2.20462,pound:v/2.20462,
+   c:v*9/5+32,f:(v-32)*5/9
+  }[t];
+  document.getElementById("convertResult").textContent=
+   "Result: "+result.toFixed(2);
+ };
+}
+
+// ===== GAME 23: RANDOM PASSWORD =====
+
+function gamePassword(){
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔐 Random Password Generator</h2>
+ <p>Generate a random practice password.</p>
+ <input type="number" id="passLength" value="12" min="6" max="32">
+ <button onclick="generatePass()">Generate</button>
+ <h2 id="passwordResult" style="word-break:break-all"></h2>`;
+
+ window.generatePass=function(){
+  let len=Math.max(6,Math.min(32,Number(document.getElementById("passLength").value)||12));
+  let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+  let result="";
+  for(let i=0;i<len;i++)result+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById("passwordResult").textContent=result;
+ };
+}
+
+// ===== GAME 24: LUCKY WHEEL =====
+
+function gameWheel(){
+ let rewards=[5,10,15,20,25,50];
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🎡 Lucky Wheel</h2>
+ <div style="font-size:70px">🎡</div>
+ <button onclick="spinWheel()">Spin Wheel</button>
+ <h2 id="wheelResult"></h2>`;
+
+ window.spinWheel=function(){
+  if(gameDone)return;
+  let prize=rewards[Math.floor(Math.random()*rewards.length)];
+  player.coins+=prize;
+  savePlayer();
+  document.getElementById("wheelResult").textContent=
+   "You won "+prize+" coins! 🎉";
+  finishGame(true);
+ };
+}
+
+// ===== GAME 25: TREASURE HUNT =====
+
+function gameTreasure(){
+ let treasure=Math.floor(Math.random()*9);
+ document.getElementById("gameArea").innerHTML=`
+ <h2>💎 Treasure Hunt</h2>
+ <p>Find the hidden treasure in the boxes!</p>
+ <div style="display:grid;grid-template-columns:repeat(3,70px);gap:8px;justify-content:center">
+ ${Array.from({length:9},(_,i)=>`<button style="height:70px;font-size:25px" onclick="findTreasure(${i})">❔</button>`).join("")}
+ </div>
+ <h3 id="treasureResult"></h3>`;
+
+ window.findTreasure=function(i){
+  if(gameDone)return;
+  let buttons=document.querySelectorAll("#gameArea button");
+  buttons.forEach((b,index)=>{
+   b.disabled=true;
+   b.textContent=index===treasure?"💎":"❌";
+  });
+  let won=i===treasure;
+  document.getElementById("treasureResult").textContent=
+   won?"Treasure found!":"Treasure was in another box!";
+  finishGame(won);
+ };
+}
+
+// ===== GAME 26: GRID RUNNER =====
+
+function gameGridRunner(){
+ let pos=4,goal=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🏃 Grid Runner</h2>
+ <p>Move your player to the star. Use the arrow buttons.</p>
+ <div id="runnerGrid" style="display:grid;grid-template-columns:repeat(3,65px);gap:5px;justify-content:center"></div>
+ <div style="margin-top:15px">
+ <button onclick="runnerMove(-3)">⬆️</button><br>
+ <button onclick="runnerMove(-1)">⬅️</button>
+ <button onclick="runnerMove(1)">➡️</button><br>
+ <button onclick="runnerMove(3)">⬇️</button>
+ </div>`;
+
+ function draw(){
+  document.getElementById("runnerGrid").innerHTML=
+   Array.from({length:9},(_,i)=>
+    `<div style="background:#293653;padding:18px;border-radius:8px">
+    ${i===pos?"🏃":i===goal?"⭐":" "}
+    </div>`).join("");
+ }
+ draw();
+
+ window.runnerMove=function(delta){
+  if(gameDone)return;
+  let next=pos+delta;
+  if(next<0||next>8)return;
+  if(Math.abs(delta)===1&&Math.floor(next/3)!==Math.floor(pos/3))return;
+  pos=next;
+  draw();
+  if(pos===goal)finishGame(true);
+ };
+}
+
+// ===== GAME 27: SIMON SAYS =====
+
+function gameSimon(){
+ let colors=["red","blue","green","yellow"];
+ let sequence=[];
+ let step=0;
+
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🟢 Simon Says</h2>
+ <p>Remember the sequence and repeat it.</p>
+ <h2 id="simonStatus">Press Start</h2>
+ <button onclick="simonStart()">Start</button>
+ <div style="display:grid;grid-template-columns:repeat(2,90px);gap:8px;justify-content:center;margin:20px">
+ ${colors.map(c=>`<button style="background:${c};height:80px" onclick="simonClick('${c}')"></button>`).join("")}
+ </div>`;
+
+ window.simonStart=function(){
+  sequence=Array.from({length:4},()=>colors[Math.floor(Math.random()*4)]);
+  step=0;
+  document.getElementById("simonStatus").textContent=
+   "Sequence: "+sequence.join(" → ");
+ };
+
+ window.simonClick=function(c){
+  if(gameDone||!sequence.length)return;
+  if(c!==sequence[step]){
+   document.getElementById("simonStatus").textContent="Wrong sequence!";
+   finishGame(false);return;
+  }
+  step++;
+  if(step===sequence.length){
+   document.getElementById("simonStatus").textContent="Perfect! 🎉";
+   finishGame(true);
+  }else{
+   document.getElementById("simonStatus").textContent=
+    "Correct: "+step+"/"+sequence.length;
+  }
+ };
+}
+
+// ===== GAME 28: PATTERN MEMORY =====
+
+function gamePattern(){
+ let patterns=["🔴 🔵 🟢","⭐ 🌙 ⭐","🟡 🟡 🔵","🔺 🔵 🔺"];
+ let pattern=patterns[Math.floor(Math.random()*patterns.length)];
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔷 Pattern Memory</h2>
+ <h1 id="patternDisplay">${pattern}</h1>
+ <button onclick="hidePattern()">Hide Pattern</button>
+ <div id="patternOptions"></div>`;
+
+ window.hidePattern=function(){
+  document.getElementById("patternDisplay").textContent="???";
+  document.getElementById("patternOptions").innerHTML=patterns.map(p=>
+   `<button onclick="selectPattern('${p}')">${p}</button>`
+  ).join("<br>");
+ };
+
+ window.selectPattern=function(p){
+  if(gameDone)return;
+  finishGame(p===pattern);
+ };
+}
+
+// ===== GAME 29: FAST COUNTING =====
+
+function gameCounting(){
+ let numbers=Array.from({length:10},()=>Math.floor(Math.random()*20)+1);
+ let answer=numbers.reduce((a,b)=>a+b,0);
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔢 Fast Counting</h2>
+ <p>Add these numbers:</p>
+ <h2>${numbers.join(" + ")}</h2>
+ <input id="countAnswer" type="number" placeholder="Total">
+ <button onclick="checkCounting()">Submit</button>`;
+
+ window.checkCounting=function(){
+  if(gameDone)return;
+  let value=document.getElementById("countAnswer").value;
+  if(value==="")return;
+  finishGame(Number(value)===answer);
+ };
+}
+
+// ===== GAME 30: WORD COUNTER =====
+
+function gameWordCount(){
+ document.getElementById("gameArea").innerHTML=`
+ <h2>📖 Word Counter</h2>
+ <p>Type some text and count its words.</p>
+ <textarea id="wordText" rows="5" style="width:90%;padding:12px" placeholder="Write something..."></textarea>
+ <br><button onclick="countWords()">Count Words</button>
+ <h2 id="wordResult"></h2>`;
+
+ window.countWords=function(){
+  let text=document.getElementById("wordText").value.trim();
+  let count=text?text.split(/\s+/).length:0;
+  document.getElementById("wordResult").textContent=
+   "Words: "+count+" | Characters: "+text.length;
+ };
+}
+
+// ===== REGISTER GAMES 11-30 =====
+
+const extraGames={
+ click:gameClick,
+ reaction:gameReaction,
+ tictactoe:gameTicTacToe,
+ hangman:gameHangman,
+ quiz:gameQuiz,
+ higher:gameHigher,
+ oddeven:gameOddEven,
+ prime:gamePrime,
+ palindrome:gamePalindrome,
+ rpspro:gameRPSPro,
+ calculator:gameCalculator,
+ converter:gameConverter,
+ password:gamePassword,
+ wheel:gameWheel,
+ treasure:gameTreasure,
+ grid:gameGridRunner,
+ simon:gameSimon,
+ pattern:gamePattern,
+ counting:gameCounting,
+ wordcount:gameWordCount
+};
+
+const oldStartGame=startGame;
+startGame=function(id,title){
+ if(extraGames[id]){
+  currentGame=id;
+  gameDone=false;
+  hideScreens();
+  document.getElementById("gameScreen").style.display="block";
+  document.getElementById("gameTitle").textContent=title;
+  document.getElementById("gameArea").innerHTML="";
+  extraGames[id]();
+ }else{
+  oldStartGame(id,title);
+ }
+};
+
+// ===== GAME 31: CATCH THE BOX =====
+function gameCatch(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>📦 Catch The Box</h2>
+ <p>Click the moving box 10 times!</p>
+ <h2 id="catchScore">0 / 10</h2>
+ <button id="catchBox" style="position:relative" onclick="catchHit()">📦 CATCH</button>`;
+ window.catchHit=function(){
+  if(gameDone)return;
+  score++;
+  document.getElementById("catchScore").textContent=score+" / 10";
+  let b=document.getElementById("catchBox");
+  b.style.transform=`translate(${Math.random()*120-60}px,${Math.random()*60-30}px)`;
+  if(score>=10)finishGame(true);
+ };
+}
+
+// ===== GAME 32: TARGET PRACTICE =====
+function gameTarget(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🎯 Target Practice</h2>
+ <p>Hit 5 targets!</p>
+ <h2 id="targetScore">0 / 5</h2>
+ <div id="targetArea" style="height:180px;position:relative;background:#182844;border-radius:12px">
+ <button id="targetButton" style="position:absolute;left:40%;top:40%;border-radius:50%" onclick="hitTarget()">🎯</button>
+ </div>`;
+ window.hitTarget=function(){
+  if(gameDone)return;
+  score++;
+  document.getElementById("targetScore").textContent=score+" / 5";
+  let b=document.getElementById("targetButton");
+  b.style.left=Math.random()*80+"%";
+  b.style.top=Math.random()*75+"%";
+  if(score>=5)finishGame(true);
+ };
+}
+
+// ===== GAME 33: MINI PONG =====
+function gamePong(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🏓 Mini Pong</h2>
+ <p>Keep hitting the ball!</p>
+ <h2 id="pongScore">0 / 10</h2>
+ <button onclick="pongHit()" style="font-size:30px">🏓 HIT BALL</button>`;
+ window.pongHit=function(){
+  if(gameDone)return;
+  score++;
+  document.getElementById("pongScore").textContent=score+" / 10";
+  if(score>=10)finishGame(true);
+ };
+}
+
+// ===== GAME 34: SNAKE GAME =====
+function gameSnake(){
+ let snake=[12],food=5,score=0;
+ let size=5;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🐍 Snake Game</h2>
+ <p>Collect the food. Use arrow buttons.</p>
+ <h3 id="snakeScore">Score: 0</h3>
+ <div id="snakeBoard" style="display:grid;grid-template-columns:repeat(5,42px);gap:3px;justify-content:center"></div>
+ <div style="margin-top:15px">
+ <button onclick="snakeMove(-5)">⬆️</button><br>
+ <button onclick="snakeMove(-1)">⬅️</button>
+ <button onclick="snakeMove(1)">➡️</button><br>
+ <button onclick="snakeMove(5)">⬇️</button>
+ </div>`;
+ function draw(){
+  document.getElementById("snakeBoard").innerHTML=
+   Array.from({length:25},(_,i)=>
+   `<div style="height:40px;background:${snake.includes(i)?"#22c55e":i===food?"#eab308":"#263550"};border-radius:5px"></div>`).join("");
+ }
+ draw();
+ window.snakeMove=function(d){
+  if(gameDone)return;
+  let head=snake[0],next=head+d;
+  if(next<0||next>=25||
+    (Math.abs(d)===1&&Math.floor(next/5)!==Math.floor(head/5))||
+    snake.includes(next)){
+   finishGame(false);return;
+  }
+  snake.unshift(next);
+  if(next===food){
+   score++;
+   food=Math.floor(Math.random()*25);
+   document.getElementById("snakeScore").textContent="Score: "+score;
+  }else snake.pop();
+  draw();
+  if(score>=5)finishGame(true);
+ };
+}
+
+// ===== GAME 35: 2048 MINI =====
+function game2048(){
+ let board=Array(16).fill(0);
+ function spawn(){
+  let empty=board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+  if(empty.length)board[empty[Math.floor(Math.random()*empty.length)]]=2;
+ }
+ spawn();spawn();
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔢 2048 Mini</h2>
+ <p>Combine matching numbers to reach 16.</p>
+ <h3 id="score2048">Score: 0</h3>
+ <div id="board2048" style="display:grid;grid-template-columns:repeat(4,55px);gap:5px;justify-content:center;margin:15px"></div>
+ <div>
+ <button onclick="move2048('up')">⬆️</button><br>
+ <button onclick="move2048('left')">⬅️</button>
+ <button onclick="move2048('right')">➡️</button><br>
+ <button onclick="move2048('down')">⬇️</button>
+ </div>`;
+ function draw(){
+  document.getElementById("board2048").innerHTML=board.map(v=>
+   `<div style="height:55px;background:#344766;border-radius:6px;display:grid;place-items:center;font-size:20px">${v||""}</div>`).join("");
+ }
+ draw();
+ window.move2048=function(direction){
+  if(gameDone)return;
+  let old=board.slice();
+  for(let line=0;line<4;line++){
+   let indexes=Array.from({length:4},(_,i)=>
+    direction==="left"?line*4+i:
+    direction==="right"?line*4+3-i:
+    direction==="up"?i*4+line:(3-i)*4+line);
+   let values=indexes.map(i=>board[i]).filter(Boolean);
+   for(let i=0;i<values.length-1;i++){
+    if(values[i]===values[i+1]){
+     values[i]*=2;values.splice(i+1,1);
+    }
+   }
+   while(values.length<4)values.push(0);
+   indexes.forEach((idx,i)=>board[idx]=values[i]);
+  }
+  if(board.every((v,i)=>v===old[i]))return;
+  spawn();draw();
+  if(board.some(v=>v>=16))finishGame(true);
+ };
+}
+
+// ===== GAME 36: SUDOKU MINI =====
+function gameSudoku(){
+ let answer=[1,2,3,4,2,3,4,1,3,4,1,2,4,1,2,3];
+ let puzzle=answer.slice();
+ [1,5,10,14].forEach(i=>puzzle[i]=0);
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔢 Sudoku Mini</h2>
+ <p>Fill the missing numbers.</p>
+ <div id="sudokuBoard" style="display:grid;grid-template-columns:repeat(4,48px);gap:3px;justify-content:center"></div>
+ <button onclick="checkSudoku()">Check</button>`;
+ document.getElementById("sudokuBoard").innerHTML=puzzle.map((v,i)=>
+  v?`<div style="background:#344766;padding:14px">${v}</div>`:
+  `<input id="s${i}" type="number" min="1" max="4" style="width:48px;padding:12px">`
+ ).join("");
+ window.checkSudoku=function(){
+  if(gameDone)return;
+  let won=[1,5,10,14].every(i=>
+   Number(document.getElementById("s"+i).value)===answer[i]);
+  finishGame(won);
+ };
+}
+
+// ===== GAME 37: MINESWEEPER MINI =====
+function gameMines(){
+ let mines=[2,7,13],revealed=[];
+ document.getElementById("gameArea").innerHTML=`
+ <h2>💣 Minesweeper Mini</h2>
+ <p>Find 7 safe boxes. Avoid hidden mines.</p>
+ <div id="mineBoard" style="display:grid;grid-template-columns:repeat(4,55px);gap:5px;justify-content:center"></div>
+ <h3 id="mineStatus">Safe boxes: 0 / 7</h3>`;
+ document.getElementById("mineBoard").innerHTML=
+ Array.from({length:12},(_,i)=>
+ `<button style="height:55px" onclick="openMine(${i})">?</button>`).join("");
+ window.openMine=function(i){
+  if(gameDone||revealed.includes(i))return;
+  revealed.push(i);
+  let buttons=document.querySelectorAll("#mineBoard button");
+  if(mines.includes(i)){
+   buttons[i].textContent="💣";
+   finishGame(false);
+   return;
+  }
+  buttons[i].textContent="⭐";
+  buttons[i].disabled=true;
+  document.getElementById("mineStatus").textContent=
+   "Safe boxes: "+revealed.length+" / 7";
+  if(revealed.length>=7)finishGame(true);
+ };
+}
+
+// ===== GAME 38: WHACK A MOLE =====
+function gameMole(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🔨 Whack A Mole</h2>
+ <p>Click the mole 5 times!</p>
+ <h3 id="moleScore">Score: 0 / 5</h3>
+ <button id="moleButton" style="font-size:45px" onclick="moleHit()">🐹</button>`;
+ window.moleHit=function(){
+  if(gameDone)return;
+  score++;
+  document.getElementById("moleScore").textContent="Score: "+score+" / 5";
+  document.getElementById("moleButton").textContent=
+   ["🐹","🐰","🐭"][Math.floor(Math.random()*3)];
+  if(score>=5)finishGame(true);
+ };
+}
+
+// ===== GAME 39: BASKETBALL SHOT =====
+function gameBasketball(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🏀 Basketball Shot</h2>
+ <p>Take 5 shots. Score 3 baskets to win!</p>
+ <h2 id="basketScore">Baskets: 0 | Shots: 0</h2>
+ <button onclick="basketShot()" style="font-size:35px">🏀 SHOOT</button>
+ <h3 id="basketResult"></h3>`;
+ let shots=0;
+ window.basketShot=function(){
+  if(gameDone)return;
+  shots++;
+  let scored=Math.random()<.6;
+  if(scored)score++;
+  document.getElementById("basketScore").textContent=
+   "Baskets: "+score+" | Shots: "+shots;
+  document.getElementById("basketResult").textContent=
+   scored?"Nice shot! 🏀":"Missed! Try again.";
+  if(shots>=5)finishGame(score>=3);
+ };
+}
+
+// ===== GAME 40: FOOTBALL PENALTY =====
+function gameFootball(){
+ let goals=0,shots=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>⚽ Football Penalty</h2>
+ <p>Choose where to shoot. Score 3 goals from 5 shots.</p>
+ <h2 id="footballScore">Goals: 0 / 5</h2>
+ <button onclick="footballShot('Left')">⬅️ Left</button>
+ <button onclick="footballShot('Center')">⬆️ Center</button>
+ <button onclick="footballShot('Right')">➡️ Right</button>
+ <h3 id="footballResult"></h3>`;
+ window.footballShot=function(direction){
+  if(gameDone)return;
+  shots++;
+  let keeper=["Left","Center","Right"][Math.floor(Math.random()*3)];
+  let goal=direction!==keeper;
+  if(goal)goals++;
+  document.getElementById("footballScore").textContent=
+   "Goals: "+goals+" | Shots: "+shots;
+  document.getElementById("footballResult").textContent=
+   goal?"GOAL! ⚽":"Goalkeeper saved it!";
+  if(shots>=5)finishGame(goals>=3);
+ };
+}
+
+// ===== GAME 41: CAR DODGE =====
+function gameCar(){
+ let lane=1,steps=0,obstacle=Math.floor(Math.random()*3);
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🚗 Car Dodge</h2>
+ <p>Choose a lane and avoid the obstacle.</p>
+ <h3 id="carStatus">Steps: 0 / 10</h3>
+ <div id="carRoad" style="font-size:45px;margin:20px">⬜ 🚗 ⬜</div>
+ <button onclick="carMove(0)">Left</button>
+ <button onclick="carMove(1)">Center</button>
+ <button onclick="carMove(2)">Right</button>`;
+ window.carMove=function(chosen){
+  if(gameDone)return;
+  if(chosen===obstacle){
+   document.getElementById("carRoad").textContent="💥";
+   finishGame(false);return;
+  }
+  steps++;
+  obstacle=Math.floor(Math.random()*3);
+  document.getElementById("carStatus").textContent="Steps: "+steps+" / 10";
+  document.getElementById("carRoad").textContent=
+   ["⬜","⬜","⬜"].map((v,i)=>i===chosen?"🚗":i===obstacle?"🚧":"⬜").join(" ");
+  if(steps>=10)finishGame(true);
+ };
+}
+
+// ===== GAME 42: SPACE SHOOTER =====
+function gameSpace(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🚀 Space Shooter</h2>
+ <p>Tap the enemy ships to shoot them!</p>
+ <h2 id="spaceScore">Score: 0 / 10</h2>
+ <button onclick="spaceShoot()" style="font-size:35px">👾</button>`;
+ window.spaceShoot=function(){
+  if(gameDone)return;
+  score++;
+  document.getElementById("spaceScore").textContent="Score: "+score+" / 10";
+  if(score>=10)finishGame(true);
+ };
+}
+
+// ===== GAME 43: FLAPPY BIRD MINI =====
+function gameFlappy(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🐦 Flappy Bird Mini</h2>
+ <p>Tap to fly through the gaps!</p>
+ <h1 id="bird">🐦</h1>
+ <h2 id="flappyScore">Score: 0 / 10</h2>
+ <button onclick="birdFly()">FLAP!</button>`;
+ window.birdFly=function(){
+  if(gameDone)return;
+  score++;
+  document.getElementById("bird").textContent=
+   score%2?"🐦⬆️":"🐦";
+  document.getElementById("flappyScore").textContent=
+   "Score: "+score+" / 10";
+  if(score>=10)finishGame(true);
+ };
+}
+
+// ===== GAME 44: BREAKOUT =====
+function gameBreakout(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🧱 Breakout Mini</h2>
+ <p>Break 10 bricks by tapping them!</p>
+ <h2 id="breakScore">Bricks: 0 / 10</h2>
+ <div id="bricks" style="display:grid;grid-template-columns:repeat(5,45px);gap:5px;justify-content:center"></div>`;
+ document.getElementById("bricks").innerHTML=
+ Array.from({length:10},(_,i)=>
+ `<button onclick="breakBrick(this)">🧱</button>`).join("");
+ window.breakBrick=function(b){
+  if(gameDone||b.disabled)return;
+  b.textContent="⬛";b.disabled=true;score++;
+  document.getElementById("breakScore").textContent="Bricks: "+score+" / 10";
+  if(score>=10)finishGame(true);
+ };
+}
+
+// ===== GAME 45: MAZE RUNNER =====
+function gameMaze(){
+ let pos=0;
+ const walls=[1,5,6,9];
+ const goal=15;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🌀 Maze Runner</h2>
+ <p>Reach the star. Avoid blocked squares.</p>
+ <div id="mazeBoard" style="display:grid;grid-template-columns:repeat(4,48px);gap:4px;justify-content:center"></div>
+ <div style="margin-top:12px">
+ <button onclick="mazeMove(-4)">⬆️</button><br>
+ <button onclick="mazeMove(-1)">⬅️</button>
+ <button onclick="mazeMove(1)">➡️</button><br>
+ <button onclick="mazeMove(4)">⬇️</button>
+ </div>`;
+ function draw(){
+  document.getElementById("mazeBoard").innerHTML=
+   Array.from({length:16},(_,i)=>
+   `<div style="height:45px;background:${walls.includes(i)?"#111827":"#344766"};display:grid;place-items:center;border-radius:5px">
+   ${i===pos?"🏃":i===goal?"⭐":""}</div>`).join("");
+ }
+ draw();
+ window.mazeMove=function(d){
+  if(gameDone)return;
+  let n=pos+d;
+  if(n<0||n>15||
+   (Math.abs(d)===1&&Math.floor(n/4)!==Math.floor(pos/4))||
+   walls.includes(n))return;
+  pos=n;draw();
+  if(pos===goal)finishGame(true);
+ };
+}
+
+// ===== GAME 46: COLOR MEMORY =====
+function gameColorMemory(){
+ let colors=["🔴","🔵","🟢","🟡"];
+ let sequence=Array.from({length:5},()=>colors[Math.floor(Math.random()*4)]);
+ let index=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🌈 Color Memory</h2>
+ <p>Remember the sequence and repeat it.</p>
+ <h1 id="colorSequence">${sequence.join(" ")}</h1>
+ <button onclick="hideColorSequence()">Hide</button>
+ <div id="colorChoices"></div>`;
+ window.hideColorSequence=function(){
+  document.getElementById("colorSequence").textContent="???";
+  document.getElementById("colorChoices").innerHTML=
+   colors.map(c=>`<button onclick="colorMemoryPick('${c}')">${c}</button>`).join("");
+ };
+ window.colorMemoryPick=function(c){
+  if(gameDone)return;
+  if(c!==sequence[index]){
+   finishGame(false);return;
+  }
+  index++;
+  if(index===sequence.length)finishGame(true);
+ };
+}
+
+// ===== GAME 47: CARD MATCH =====
+function gameCards(){
+ let values=["🍎","🍎","🍋","🍋","⭐","⭐","🚀","🚀"];
+ values.sort(()=>Math.random()-.5);
+ let opened=[],matched=[];
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🃏 Card Match</h2>
+ <p>Find all matching pairs.</p>
+ <div id="cardBoard" style="display:grid;grid-template-columns:repeat(4,60px);gap:6px;justify-content:center"></div>
+ <h3 id="cardStatus">Pairs: 0 / 4</h3>`;
+ function draw(){
+  document.getElementById("cardBoard").innerHTML=values.map((v,i)=>
+   `<button style="height:60px;font-size:25px" onclick="flipCard(${i})">${matched.includes(i)||opened.includes(i)?v:"❔"}</button>`).join("");
+ }
+ draw();
+ window.flipCard=function(i){
+  if(gameDone||matched.includes(i)||opened.includes(i)||opened.length===2)return;
+  opened.push(i);draw();
+  if(opened.length===2){
+   if(values[opened[0]]===values[opened[1]]){
+    matched.push(...opened);opened=[];
+    draw();
+    document.getElementById("cardStatus").textContent=
+     "Pairs: "+matched.length/2+" / 4";
+    if(matched.length===8)finishGame(true);
+   }else{
+    let old=opened.slice();
+    setTimeout(()=>{
+     if(gameDone)return;
+     opened=[];
+     draw();
+    },700);
+   }
+  }
+ };
+}
+
+// ===== GAME 48: DICE BATTLE =====
+function gameBattle(){
+ document.getElementById("gameArea").innerHTML=`
+ <h2>⚔️ Dice Battle</h2>
+ <p>Roll against the computer. Higher number wins.</p>
+ <button onclick="battleRoll()">🎲 Roll</button>
+ <h2 id="battleResult"></h2>`;
+ window.battleRoll=function(){
+  if(gameDone)return;
+  let a=1+Math.floor(Math.random()*6);
+  let b=1+Math.floor(Math.random()*6);
+  document.getElementById("battleResult").innerHTML=
+   "You: "+a+" | Computer: "+b+"<br>"+
+   (a>b?"You Win!":a===b?"Draw!":"Computer Wins!");
+  finishGame(a>b);
+ };
+}
+
+// ===== GAME 49: FISHING GAME =====
+function gameFishing(){
+ let score=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>🎣 Fishing Game</h2>
+ <p>Cast your fishing line and catch 5 fish!</p>
+ <h2 id="fishScore">Fish: 0 / 5</h2>
+ <button onclick="castFishing()" style="font-size:35px">🎣 CAST</button>
+ <h3 id="fishResult"></h3>`;
+ window.castFishing=function(){
+  if(gameDone)return;
+  let caught=Math.random()<.7;
+  if(caught)score++;
+  document.getElementById("fishScore").textContent="Fish: "+score+" / 5";
+  document.getElementById("fishResult").textContent=
+   caught?"🐟 You caught a fish!":"No fish this time!";
+  if(score>=5)finishGame(true);
+ };
+}
+
+// ===== GAME 50: TREASURE CLICKER =====
+function gameClicker(){
+ let coins=0;
+ document.getElementById("gameArea").innerHTML=`
+ <h2>💰 Treasure Clicker</h2>
+ <p>Click the treasure to collect 20 coins!</p>
+ <h1 id="clickerCoins">0 / 20</h1>
+ <button style="font-size:55px" onclick="collectTreasure()">💰</button>`;
+ window.collectTreasure=function(){
+  if(gameDone)return;
+  coins++;
+  document.getElementById("clickerCoins").textContent=coins+" / 20";
+  if(coins>=20)finishGame(true);
+ };
+}
+
+// ===== REGISTER GAMES 31-50 =====
+const finalGames={
+ catch:gameCatch,
+ target:gameTarget,
+ pong:gamePong,
+ snake:gameSnake,
+ game2048:game2048,
+ sudoku:gameSudoku,
+ mines:gameMines,
+ mole:gameMole,
+ basketball:gameBasketball,
+ football:gameFootball,
+ car:gameCar,
+ space:gameSpace,
+ flappy:gameFlappy,
+ breakout:gameBreakout,
+ maze:gameMaze,
+ colormemory:gameColorMemory,
+ cards:gameCards,
+ battle:gameBattle,
+ fishing:gameFishing,
+ clicker:gameClicker
+};
+
+// Preserve the Part 4 dispatcher
+const previousGameDispatcher=startGame;
+startGame=function(id,title){
+ if(finalGames[id]){
+  currentGame=id;
+  gameDone=false;
+  hideScreens();
+  document.getElementById("gameScreen").style.display="block";
+  document.getElementById("gameTitle").textContent=title;
+  document.getElementById("gameArea").innerHTML="";
+  finalGames[id]();
+ }else{
+  previousGameDispatcher(id,title);
+ }
+};
+
+// ===== FINAL PROFILE AND THEME SETUP =====
+updateDashboard();
+renderGames();
+
+
+/* =========================================
+   GAMEZONE 50 PRO - 10 BONUS GAMES
+   XP + COINS + LEADERBOARD INTEGRATION
+========================================= */
+
+(function () {
+  const area = document.getElementById("gameArea");
+  if (!area) {
+    console.error("gameArea element not found!");
+    return;
+  }
+
+  // Bonus Games menu
+  const panel = document.createElement("div");
+  panel.id = "bonusGamesPanel";
+  panel.innerHTML = `
+    <div style="background:#171c35;padding:18px;border-radius:15px;
+                margin:15px 0;color:white;">
+      <h2 style="color:#ffd166;">🎮 BONUS GAMES - 10 NEW GAMES</h2>
+      <p>Play games, earn XP and Coins!</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;">
+        <button onclick="startBonusGame('tap')">👆 Tap Challenge</button>
+        <button onclick="startBonusGame('math')">🧮 Math Master</button>
+        <button onclick="startBonusGame('color')">🎨 Color Match</button>
+        <button onclick="startBonusGame('guess')">🔢 Number Guess</button>
+        <button onclick="startBonusGame('rps')">✊ Rock Paper Scissors</button>
+        <button onclick="startBonusGame('word')">🔤 Word Scramble</button>
+        <button onclick="startBonusGame('memory')">🧠 Memory Cards</button>
+        <button onclick="startBonusGame('reaction')">⚡ Reaction Test</button>
+        <button onclick="startBonusGame('star')">⭐ Catch the Star</button>
+        <button onclick="startBonusGame('dodge')">🏃 Dodge Challenge</button>
+      </div>
+    </div>`;
+
+  area.parentNode.insertBefore(panel, area);
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #bonusGamesPanel button,.bonus-btn {
+      background:linear-gradient(135deg,#6548ef,#a13cf0);
+      border:0;border-radius:10px;padding:13px 9px;
+      color:white;font-weight:bold;cursor:pointer;
+      transition:.2s;font-size:13px;
+    }
+    #bonusGamesPanel button:hover,.bonus-btn:hover {
+      transform:translateY(-3px);filter:brightness(1.2);
+    }
+    .bonus-box {
+      background:#171c35;color:white;padding:20px;
+      border-radius:15px;text-align:center;margin:12px 0;
+    }
+    .bonus-box button {
+      margin:5px;padding:12px 18px;border:0;
+      border-radius:9px;background:#7655ee;
+      color:white;font-weight:bold;cursor:pointer;
+    }
+    .bonus-box input {
+      padding:12px;border-radius:8px;border:0;
+      width:130px;font-size:18px;text-align:center;
+    }
+    .bonus-options {
+      display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+    }
+    .bonus-big {font-size:35px;font-weight:bold;color:#ffd166}
+  `;
+  document.head.appendChild(style);
+
+  let ended = false;
+  let timers = [];
+
+  function show(title, content) {
+    ended = false;
+    timers.forEach(clearInterval);
+    timers.forEach(clearTimeout);
+    timers = [];
+
+    area.innerHTML = `
+      <div class="bonus-box">
+        <h2>${title}</h2>
+        ${content}
+        <p id="bonusMessage">Good luck!</p>
+        <button onclick="startBonusGame('menu')">🏠 Bonus Games Menu</button>
+      </div>`;
+  }
+
+  function later(fn, ms) {
+    const t = setTimeout(fn, ms);
+    timers.push(t);
+    return t;
+  }
+
+  function done(won) {
+    if (ended) return;
+    ended = true;
+    timers.forEach(clearInterval);
+    timers.forEach(clearTimeout);
+    timers = [];
+
+    const msg = document.getElementById("bonusMessage");
+    if (msg) msg.textContent = won
+      ? "🎉 You won! XP and Coins added!"
+      : "Game Over! Try again!";
+
+    // Existing GameZone reward and leaderboard system
+    if (typeof finishGame === "function") {
+      finishGame(won);
+    } else {
+      alert("Game finished! Please connect finishGame() to your reward system.");
+    }
+  }
+
+  function message(text) {
+    const el = document.getElementById("bonusMessage");
+    if (el) el.textContent = text;
+  }
+
+  window.startBonusGame = function (id) {
+    if (id === "menu") {
+      area.innerHTML = `<h2>Choose a Bonus Game from the menu above!</h2>`;
+      return;
+    }
+
+    // Reset the existing game state
+    if (typeof gameDone !== "undefined") gameDone = false;
+
+    switch (id) {
+
+      // 1. TAP CHALLENGE
+      case "tap": {
+        let count = 0, started = false;
+        show("👆 Tap Challenge", `
+          <p>Tap as many times as possible in 10 seconds!</p>
+          <div class="bonus-big" id="tapCount">0</div>
+          <button id="tapButton" onclick="bonusTap()">TAP ME!</button>
+          <h3 id="tapTime">Ready?</h3>
+        `);
+
+        window.bonusTap = function () {
+          if (ended) return;
+          if (!started) {
+            started = true;
+            let remaining = 10;
+            const timer = setInterval(() => {
+              remaining--;
+              const el = document.getElementById("tapTime");
+              if (el) el.textContent = remaining + " seconds left";
+              if (remaining <= 0) {
+                clearInterval(timer);
+                timers = timers.filter(t => t !== timer);
+                done(count >= 20);
+              }
+            }, 1000);
+            timers.push(timer);
+          }
+          count++;
+          document.getElementById("tapCount").textContent = count;
+        };
+        break;
+      }
+
+      // 2. MATH MASTER
+      case "math": {
+        let score = 0, question = 0;
+        show("🧮 Math Master", `
+          <p>Solve 5 maths questions correctly!</p>
+          <h2 id="mathQuestion"></h2>
+          <input id="mathAnswer" type="number" placeholder="Answer">
+          <button onclick="bonusMath()">Submit</button>
+          <h3 id="mathScore">Score: 0/5</h3>
+        `);
+
+        let a, b, answer;
+        function next() {
+          a = Math.floor(Math.random() * 15) + 2;
+          b = Math.floor(Math.random() * 12) + 1;
+          answer = a + b;
+          document.getElementById("mathQuestion").textContent =
+            a + " + " + b + " = ?";
+          document.getElementById("mathAnswer").value = "";
+        }
+        window.bonusMath = function () {
+          if (ended) return;
+          const val = Number(document.getElementById("mathAnswer").value);
+          if (document.getElementById("mathAnswer").value === "") return;
+          if (val === answer) score++;
+          question++;
+          document.getElementById("mathScore").textContent =
+            "Score: " + score + "/5";
+          if (question >= 5) {
+            message("Final score: " + score + "/5");
+            done(score >= 3);
+          } else next();
+        };
+        next();
+        break;
+      }
+
+      // 3. COLOR MATCH
+      case "color": {
+        const colors = ["RED", "BLUE", "GREEN", "YELLOW", "PURPLE"];
+        let round = 0, score = 0, correct;
+        show("🎨 Color Match", `
+          <p>Choose the color matching the displayed word.</p>
+          <h1 class="bonus-big" id="colorWord"></h1>
+          <div class="bonus-options" id="colorOptions"></div>
+          <h3 id="colorScore">Round: 0/10</h3>
+        `);
+
+        function next() {
+          correct = colors[Math.floor(Math.random() * colors.length)];
+          document.getElementById("colorWord").textContent = correct;
+          document.getElementById("colorWord").style.color =
+            colors[Math.floor(Math.random() * colors.length)].toLowerCase();
+          const shuffled = [...colors].sort(() => Math.random() - 0.5);
+          document.getElementById("colorOptions").innerHTML =
+            shuffled.map(c =>
+              `<button onclick="bonusColor('${c}')">${c}</button>`
+            ).join("");
+        }
+        window.bonusColor = function (c) {
+          if (ended) return;
+          if (c === correct) score++;
+          round++;
+          document.getElementById("colorScore").textContent =
+            "Round: " + round + "/10 | Score: " + score;
+          if (round >= 10) {
+            message("Correct answers: " + score + "/10");
+            done(score >= 6);
+          } else next();
+        };
+        next();
+        break;
+      }
+
+      // 4. NUMBER GUESS
+      case "guess": {
+        const secret = Math.floor(Math.random() * 50) + 1;
+        let attempts = 7;
+        show("🔢 Number Guess", `
+          <p>Guess a number between 1 and 50.</p>
+          <input id="guessInput" type="number" min="1" max="50">
+          <button onclick="bonusGuess()">Guess</button>
+          <h3 id="guessAttempts">Attempts left: 7</h3>
+          <p id="guessHint">Enter your first guess!</p>
+        `);
+
+        window.bonusGuess = function () {
+          if (ended) return;
+          const input = document.getElementById("guessInput");
+          const n = Number(input.value);
+          if (!input.value || n < 1 || n > 50) {
+            message("Enter a number from 1 to 50.");
+            return;
+          }
+          attempts--;
+          if (n === secret) {
+            message("Correct! The number was " + secret);
+            done(true);
+          } else if (attempts <= 0) {
+            message("The number was " + secret);
+            done(false);
+          } else {
+            document.getElementById("guessHint").textContent =
+              n < secret ? "📈 Try a higher number!" : "📉 Try a lower number!";
+            document.getElementById("guessAttempts").textContent =
+              "Attempts left: " + attempts;
+            input.value = "";
+          }
+        };
+        break;
+      }
+
+      // 5. ROCK PAPER SCISSORS
+      case "rps": {
+        let player = 0, computer = 0, rounds = 0;
+        show("✊ Rock Paper Scissors", `
+          <p>First to 3 wins!</p>
+          <div class="bonus-options">
+            <button onclick="bonusRPS('Rock')">✊ Rock</button>
+            <button onclick="bonusRPS('Paper')">✋ Paper</button>
+            <button onclick="bonusRPS('Scissors')">✌️ Scissors</button>
+          </div>
+          <h3 id="rpsScore">You 0 - 0 Computer</h3>
+        `);
+
+        window.bonusRPS = function (choice) {
+          if (ended) return;
+          const choices = ["Rock", "Paper", "Scissors"];
+          const cpu = choices[Math.floor(Math.random() * 3)];
+          let result = "Draw!";
+          if (choice !== cpu) {
+            const win =
+              (choice === "Rock" && cpu === "Scissors") ||
+              (choice === "Paper" && cpu === "Rock") ||
+              (choice === "Scissors" && cpu === "Paper");
+            if (win) player++;
+            else computer++;
+            result = win ? "You win this round!" : "Computer wins this round!";
+          }
+          rounds++;
+          message(choice + " vs " + cpu + " — " + result);
+          document.getElementById("rpsScore").textContent =
+            "You " + player + " - " + computer + " Computer";
+          if (player >= 3 || computer >= 3 || rounds >= 7) {
+            done(player > computer);
+          }
+        };
+        break;
+      }
+
+      // 6. WORD SCRAMBLE
+      case "word": {
+        const words = ["APPLE", "PLANET", "GARDEN", "PYTHON", "SCHOOL",
+                       "ORANGE", "PUZZLE", "ROCKET", "FRIEND", "GAMING"];
+        let round = 0, score = 0, answer = "";
+        show("🔤 Word Scramble", `
+          <p>Unscramble the letters!</p>
+          <h1 class="bonus-big" id="scrambledWord"></h1>
+          <input id="wordInput" placeholder="Your answer">
+          <button onclick="bonusWord()">Submit</button>
+          <h3 id="wordScore">Round: 0/5</h3>
+        `);
+
+        function next() {
+          answer = words[Math.floor(Math.random() * words.length)];
+          document.getElementById("scrambledWord").textContent =
+            answer.split("").sort(() => Math.random() - 0.5).join(" ");
+          document.getElementById("wordInput").value = "";
+        }
+        window.bonusWord = function () {
+          if (ended) return;
+          const val = document.getElementById("wordInput").value.trim().toUpperCase();
+          if (!val) return;
+          if (val === answer) score++;
+          round++;
+          document.getElementById("wordScore").textContent =
+            "Round: " + round + "/5 | Correct: " + score;
+          if (round >= 5) {
+            message("You solved " + score + " words!");
+            done(score >= 3);
+          } else next();
+        };
+        next();
+        break;
+      }
+
+      // 7. MEMORY CARDS
+      case "memory": {
+        const symbols = ["🍎", "🚀", "🐱", "⚽", "🌟", "🎮"];
+        const deck = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+        let first = null, lock = false, matched = 0;
+        show("🧠 Memory Cards", `
+          <p>Find all 6 matching pairs.</p>
+          <div id="memoryGrid" style="display:grid;
+             grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+          <h3 id="memoryScore">Pairs: 0/6</h3>
+        `);
+
+        document.getElementById("memoryGrid").innerHTML =
+          deck.map((s, i) =>
+            `<button style="height:65px;font-size:25px"
+              id="memory${i}" onclick="bonusMemory(${i})">❔</button>`
+          ).join("");
+
+        window.bonusMemory = function (i) {
+          if (ended || lock) return;
+          const btn = document.getElementById("memory" + i);
+          if (btn.textContent !== "❔") return;
+          btn.textContent = deck[i];
+          btn.dataset.open = "yes";
+          if (first === null) {
+            first = i;
+          } else {
+            const old = first;
+            first = null;
+            if (deck[old] === deck[i]) {
+              matched++;
+              document.getElementById("memoryScore").textContent =
+                "Pairs: " + matched + "/6";
+              if (matched === 6) done(true);
+            } else {
+              lock = true;
+              later(() => {
+                document.getElementById("memory" + old).textContent = "❔";
+                document.getElementById("memory" + i).textContent = "❔";
+                lock = false;
+              }, 800);
+            }
+          }
+        };
+        break;
+      }
+
+      // 8. REACTION TEST
+      case "reaction": {
+        show("⚡ Reaction Test", `
+          <p>Wait until the button turns GREEN, then click quickly!</p>
+          <button id="reactionButton" disabled>WAIT...</button>
+          <h2 id="reactionResult">Get ready...</h2>
+        `);
+
+        const delay = 1500 + Math.random() * 3500;
+        later(() => {
+          if (ended) return;
+          const btn = document.getElementById("reactionButton");
+          btn.disabled = false;
+          btn.textContent = "CLICK NOW!";
+          btn.style.background = "green";
+          const start = Date.now();
+          btn.onclick = function () {
+            if (ended) return;
+            const ms = Date.now() - start;
+            document.getElementById("reactionResult").textContent =
+              "Your reaction: " + ms + " ms";
+            done(ms < 700);
+          };
+        }, delay);
+        break;
+      }
+
+      // 9. CATCH THE STAR
+      case "star": {
+        let score = 0, time = 15;
+        show("⭐ Catch the Star", `
+          <p>Catch 10 stars before time runs out!</p>
+          <h2 id="starTime">15 seconds</h2>
+          <h1 id="starScore">⭐ 0/10</h1>
+          <button id="starButton" onclick="bonusStar()">⭐ CATCH!</button>
+        `);
+
+        window.bonusStar = function () {
+          if (ended) return;
+          score++;
+          document.getElementById("starScore").textContent = "⭐ " + score + "/10";
+          if (score >= 10) done(true);
+        };
+
+        const timer = setInterval(() => {
+          time--;
+          const el = document.getElementById("starTime");
+          if (el) el.textContent = time + " seconds";
+          if (time <= 0) {
+            clearInterval(timer);
+            timers = timers.filter(t => t !== timer);
+            done(false);
+          }
+        }, 1000);
+        timers.push(timer);
+        break;
+      }
+
+      // 10. DODGE CHALLENGE
+      case "dodge": {
+        const directions = ["LEFT", "RIGHT"];
+        let score = 0, round = 0, correct;
+        show("🏃 Dodge Challenge", `
+          <p>Choose the opposite direction to dodge!</p>
+          <h1 class="bonus-big" id="dodgeDirection">READY?</h1>
+          <div class="bonus-options">
+            <button onclick="bonusDodge('LEFT')">⬅️ LEFT</button>
+            <button onclick="bonusDodge('RIGHT')">RIGHT ➡️</button>
+          </div>
+          <h3 id="dodgeScore">Round: 0/10</h3>
+        `);
+
+        function next() {
+          correct = directions[Math.floor(Math.random() * 2)];
+          document.getElementById("dodgeDirection").textContent =
+            "OBSTACLE: " + correct;
+        }
+        window.bonusDodge = function (choice) {
+          if (ended) return;
+          if (choice !== correct) score++;
+          round++;
+          document.getElementById("dodgeScore").textContent =
+            "Round: " + round + "/10 | Dodged: " + score;
+          if (round >= 10) {
+            message("Successful dodges: " + score + "/10");
+            done(score >= 7);
+          } else next();
+        };
+        next();
+        break;
+      }
+
+      default:
+        area.innerHTML = "<h2>Game not found!</h2>";
+    }
+  };
+
+  console.log("GameZone Bonus Games loaded successfully!");
+})();
+
+</script>

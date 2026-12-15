@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Career Compass - multilingual deep career assessment for students.">
+  <title>Career Compass | Deep Career Assessment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✦</span> Career Compass</a>
+    <div class="language">
+      <label for="languageSelect" id="languageLabel">Language</label>
+      <select id="languageSelect" aria-label="Select language">
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+        <option value="mr">मराठी</option>
+      </select>
+<a href="all.html" class="btn btn-secondary" id="flowchartBtn">
+  📊 View Career Flowchart
+</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+
+        <span class="eyebrow" id="heroEyebrow">YOUR FUTURE STARTS WITH SELF-DISCOVERY</span>
+        <h1 id="heroTitle">Discover a career that fits <span>you.</span></h1>
+        <p id="heroText">Answer thoughtful questions about your education, interests, skills and goals. Get explainable career suggestions and learning pathways.</p>
+        <div class="hero-points">
+          <span id="point1">✓ Detailed assessment</span>
+          <span id="point2">✓ Top 5 career matches</span>
+          <span id="point3">✓ Private in your browser</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="center-star">✦</div>
+        <div class="float-card card-a">🎓 <span>Learn</span></div>
+        <div class="float-card card-b">💡 <span>Explore</span></div>
+        <div class="float-card card-c">🚀 <span>Grow</span></div>
+      </div>
+    </section>
+
+    <section class="privacy-note">
+      <span>🔒</span>
+      <p id="privacyText">Your answers are processed locally in this browser. This website does not save or upload your assessment answers.</p>
+    </section>
+
+    <section class="assessment-card" id="assessment">
+      <div class="assessment-heading">
+        <div>
+          <span class="eyebrow" id="assessmentEyebrow">PERSONALIZED ASSESSMENT</span>
+          <h2 id="assessmentTitle">Tell us about yourself</h2>
+          <p id="assessmentIntro">Complete each section to receive your career report.</p>
+        </div>
+        <span class="step-counter" id="stepCounter">1 / 6</span>
+      </div>
+
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div id="stepContent" class="step-content"></div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="prevBtn">← Back</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Continue →</button>
+      </div>
+      <p class="form-hint" id="formHint">You can go back and change your answers at any time.</p>
+    </section>
+
+    <section id="results" class="results-section" hidden>
+      <div class="results-header">
+        <span class="eyebrow" id="resultsEyebrow">YOUR CAREER COMPASS REPORT</span>
+        <h2 id="resultsTitle">Your career matches</h2>
+        <p id="resultsIntro">These options are based on the answers you provided.</p>
+      </div>
+      <div id="profileSummary" class="profile-summary"></div>
+      <div id="careerResults" class="career-results"></div>
+      <div id="skillsAnalysis" class="analysis-grid"></div>
+      <div id="pathways" class="pathway-panel"></div>
+      <div class="report-actions">
+        <button class="btn btn-primary" id="downloadBtn">⬇ Download report / PDF</button>
+        <button class="btn btn-secondary" id="printBtn">Print report</button>
+        <button class="btn btn-secondary" id="restartBtn">Start again</button>
+
+      </div>
+      <p class="disclaimer" id="disclaimer"></p>
+<section id="careerPathway" class="pathway-section">
+  <h2>🎯 How to Build Your Career</h2>
+  <div id="pathwayContent"></div>
+</section>
+    </section>
+
+    <section class="resources">
+      <span class="eyebrow" id="resourcesEyebrow">EXPLORE FURTHER</span>
+      <h2 id="resourcesTitle">Official career resources</h2>
+      <div class="resource-grid">
+        <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">
+          <strong>National Career Service</strong>
+          <span id="resourceNcs">Government of India career, skill and employment information ↗</span>
+        </a>
+        <a href="https://www.ncert.nic.in/CareerGuide.php?ln=en" target="_blank" rel="noopener">
+          <strong>NCERT Career Guide</strong>
+          <span id="resourceNcert">Career guidance resources and career cards ↗</span>
+        </a>
+        <a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">
+          <strong>CBSE</strong>
+          <span id="resourceCbse">Official education and student guidance updates ↗</span>
+        </a>
+        <a href="https://www.skillindiadigital.gov.in/" target="_blank" rel="noopener">
+          <strong>Skill India Digital</strong>
+          <span id="resourceSkill">Explore skills and learning opportunities ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Career Compass · <span id="footerText">Explore your interests. Build your future.</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
