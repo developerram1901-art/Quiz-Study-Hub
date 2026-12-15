@@ -1230,7 +1230,43 @@ footer{text-align:center;padding:22px;color:var(--muted)}
 </section>
 <section class="creator">
   <span class="tag">About the Creator</span>
-  <h2>इस वेबसाइट के निर्माता के बारे में</h2>
+ <h2>
+  इस वेबसाइट के निर्माता –
+  <span class="creator-name" id="creatorName">Ramchandra Sakore</span>
+</h2>
+
+<style>
+.creator-name {
+    display: inline-block;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff4ecd, #00c6ff);
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: nameGlow 3s linear infinite, nameFloat 2s ease-in-out infinite;
+    cursor: pointer;
+}
+
+@keyframes nameGlow {
+    to { background-position: 300% center; }
+}
+
+@keyframes nameFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+</style>
+
+<script>
+const creator = document.getElementById("creatorName");
+
+creator.addEventListener("click", function () {
+    creator.style.animation = "none";
+    void creator.offsetWidth;
+    creator.style.animation =
+        "nameGlow 3s linear infinite, nameFloat 2s ease-in-out infinite";
+});
+</script>
   <p><strong>AI Instructor | 3 Years of Experience</strong></p>
   <p>मुझे नई तकनीकों, Artificial Intelligence और शिक्षा को सरल बनाने वाले डिजिटल साधनों में गहरी रुचि है। मेरा मानना है कि सीखना हर व्यक्ति के लिए आसान, रोचक और सबकी पहुँच में होना चाहिए। इसी सोच के साथ Quiz Study Hub को एक ऐसा मंच बनाने का प्रयास किया गया है जहाँ विद्यार्थी अभ्यास कर सकें, अपनी भाषा में सामग्री समझ सकें और आत्मविश्वास के साथ आगे बढ़ सकें।</p>
   <p>मेरा उद्देश्य केवल तकनीक दिखाना नहीं, बल्कि तकनीक की मदद से लोगों के सीखने और आगे बढ़ने के अवसर बढ़ाना है। मैं लगातार सीखने, नए विचार अपनाने और उपयोगकर्ताओं के अनुभव को बेहतर बनाने में विश्वास रखता हूँ।</p>
