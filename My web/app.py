@@ -410,7 +410,9 @@ def submit_quiz():
         name=name, score=score, total=total, cert=cert_filename,
         certificate_id=certificate_id, verification_url=verification_url
     )
-
+@app.route('/index2')
+def index2():
+    return render_template('index2.html')
 # --------------------------------------------------
 # Certificate PDF and QR verification
 # --------------------------------------------------
